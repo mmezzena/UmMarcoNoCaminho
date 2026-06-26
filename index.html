@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um Marco no Caminho — Diário do Caminho de Santiago, 2017</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe3c5;
+  --paper-deep:#e3d3a4;
+  --paper-edge:#d4bf8a;
+  --ink:#2c2316;
+  --ink-soft:#5c4c34;
+  --rust:#aa4b2a;
+  --gold:#b6872a;
+  --olive:#6c7449;
+  --stamp:#8a3324;
+  --line:#b69f6c;
+  --shadow:rgba(35,26,14,0.28);
+  --max:880px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Source Serif 4', Georgia, serif;
+  line-height:1.7;
+  font-size:18px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.5;
+  mix-blend-mode:multiply;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(180,150,90,0.18), transparent 55%),
+    radial-gradient(ellipse at 85% 30%, rgba(150,110,60,0.14), transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(120,90,50,0.16), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+a{color:var(--rust);}
+h1,h2,h3{font-weight:400;}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:88vh;
+  display:flex;
+  align-items:flex-end;
+  background-color:#1c160d;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.hero-inner{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 24px 64px;
+  color:#f3e9cf;
+}
+.hero-eyebrow{
+  font-family:'Caveat', cursive;
+  font-size:1.5rem;
+  color:#e7c97a;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 4px;
+}
+.hero-eyebrow svg{width:22px;height:22px;flex:none;}
+.hero h1{
+  font-family:'Special Elite', monospace;
+  font-size:clamp(2.4rem, 7vw, 4.6rem);
+  letter-spacing:1px;
+  margin:0 0 14px;
+  text-shadow:0 2px 18px rgba(0,0,0,0.5);
+}
+.hero p.lede{
+  font-family:'Caveat', cursive;
+  font-size:1.6rem;
+  max-width:560px;
+  color:#ecdcb2;
+  margin:0 0 22px;
+}
+.hero-route{
+  font-family:'Special Elite', monospace;
+  font-size:0.78rem;
+  letter-spacing:0.6px;
+  color:#d8c79a;
+  border-top:1px dashed rgba(231,211,153,0.4);
+  padding-top:14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 0;
+}
+.hero-stats{
+  display:flex;
+  gap:22px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.hero-stat{font-family:'Special Elite', monospace; font-size:0.78rem; color:#e7c97a;}
+.hero-stat b{display:block; font-family:'Caveat', cursive; font-size:1.7rem; color:#f3e9cf; line-height:1;}
+
+/* ---------- OPENING NOTE ---------- */
+.opening{
+  position:relative;
+  max-width:620px;
+  margin:-1px auto 0;
+  background:var(--paper-deep);
+  padding:46px 28px 50px;
+  text-align:center;
+  border-bottom:1px solid var(--paper-edge);
+}
+.opening svg.shell{width:34px;height:34px;color:var(--rust);margin-bottom:14px;}
+.opening p{
+  font-family:'Caveat', cursive;
+  font-size:1.65rem;
+  line-height:1.45;
+  color:var(--ink-soft);
+  margin:0 auto;
+  max-width:480px;
+}
+.opening .sign{
+  margin-top:18px;
+  font-family:'Caveat', cursive;
+  font-size:1.4rem;
+  color:var(--rust);
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline-head{
+  max-width:var(--max);
+  margin:64px auto 8px;
+  padding:0 24px;
+  position:relative;
+  z-index:1;
+}
+.timeline-head h2{
+  font-family:'Special Elite', monospace;
+  font-size:0.95rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  border-bottom:1px dashed var(--line);
+  padding-bottom:14px;
+}
+
+.timeline{
+  position:relative;
+  max-width:var(--max);
+  margin:0 auto;
+  padding:20px 24px 40px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:50px;
+  top:0;
+  bottom:0;
+  width:0;
+  border-left:2px dashed var(--line);
+}
+@media (max-width:640px){
+  .timeline::before{left:22px;}
+}
+
+.entry{
+  position:relative;
+  padding-left:104px;
+  margin-bottom:54px;
+}
+@media (max-width:640px){
+  .entry{padding-left:50px;}
+}
+
+.stamp{
+  position:absolute;
+  left:0;
+  top:0;
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  border:2px solid var(--stamp);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,255,255,0.25), transparent 60%),
+    var(--paper);
+  color:var(--stamp);
+  transform:rotate(var(--tilt,-4deg));
+  box-shadow:0 3px 0 rgba(35,26,14,0.12);
+}
+.stamp::after{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px dashed var(--stamp);
+  border-radius:50%;
+  opacity:0.55;
+}
+.stamp .d{font-family:'Special Elite', monospace; font-size:0.95rem; font-weight:700; letter-spacing:0.5px; line-height:1.1;}
+.stamp .y{font-family:'Special Elite', monospace; font-size:0.62rem; letter-spacing:1px; opacity:0.8;}
+@media (max-width:640px){
+  .stamp{width:42px;height:42px;}
+  .stamp .d{font-size:0.55rem;}
+  .stamp .y{font-size:0.4rem;}
+  .stamp::after{inset:3px;}
+}
+
+.page{
+  background:var(--paper);
+  border:1px solid var(--paper-edge);
+  border-radius:3px;
+  padding:30px 28px 26px;
+  box-shadow:0 10px 24px -14px var(--shadow), 0 1px 0 rgba(255,255,255,0.4) inset;
+  transform:rotate(var(--tilt2,0.2deg));
+}
+@media (max-width:640px){
+  .page{padding:22px 18px 20px;}
+}
+
+.place-tag{
+  display:inline-block;
+  font-family:'Special Elite', monospace;
+  font-size:0.66rem;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--olive);
+  border:1px solid var(--olive);
+  border-radius:999px;
+  padding:3px 10px;
+  margin-bottom:10px;
+}
+.page h2{
+  font-family:'Special Elite', monospace;
+  font-size:1.32rem;
+  line-height:1.35;
+  margin:0 0 14px;
+  color:var(--ink);
+}
+.prose p{margin:0 0 15px;}
+.prose p:first-of-type:first-letter{
+  font-family:'Special Elite', monospace;
+  font-size:2.5rem;
+  float:left;
+  line-height:0.8;
+  padding:6px 8px 0 0;
+  color:var(--rust);
+}
+.prose strong{color:var(--rust);}
+.prose em{color:var(--ink-soft);}
+
+.viewfinder{
+  position:relative;
+  margin:18px 0;
+  padding:10px;
+  background:#1c160d;
+  border-radius:4px;
+}
+.viewfinder::before{
+  content:"\25CF REC";
+  position:absolute;
+  top:18px; left:18px;
+  font-family:'Special Elite', monospace;
+  font-size:0.6rem;
+  color:#d65a3a;
+  letter-spacing:1px;
+  z-index:2;
+}
+.viewfinder iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:2px;
+  display:block;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px 14px;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px dashed var(--line);
+}
+.photo{
+  display:block;
+  background:#fffdf6;
+  padding:8px 8px 22px;
+  box-shadow:0 6px 14px -6px var(--shadow);
+  width:100%;
+  transform:rotate(var(--r,0deg));
+  transition:transform .25s ease, box-shadow .25s ease;
+  text-decoration:none;
+}
+.photo:hover{transform:rotate(0deg) scale(1.06); box-shadow:0 10px 20px -8px var(--shadow); z-index:2; position:relative;}
+.photo img{width:100%;height:118px;object-fit:cover;display:block;background:#ddd2ab;}
+@media (max-width:640px){
+  .gallery{grid-template-columns:repeat(2, 1fr);}
+  .photo img{height:110px;}
+}
+
+/* ---------- FOOTER / CLOSING ---------- */
+.closing{
+  max-width:560px;
+  margin:30px auto 0;
+  text-align:center;
+  padding:50px 24px 20px;
+}
+.closing svg.shell{width:38px;height:38px;color:var(--rust);margin-bottom:10px;}
+.closing h3{
+  font-family:'Special Elite', monospace;
+  font-size:1.3rem;
+  letter-spacing:2px;
+  margin:0 0 10px;
+}
+.closing p{color:var(--ink-soft); font-size:1.02rem;}
+
+footer.site-footer{
+  text-align:center;
+  font-family:'Special Elite', monospace;
+  font-size:0.7rem;
+  letter-spacing:0.5px;
+  color:var(--ink-soft);
+  padding:30px 24px 60px;
+  opacity:0.75;
+}
+footer.site-footer a{color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 8v3c0 6 3.5 9.5 8 11 4.5-1.5 8-5 8-11V8l-8-6zm0 2.5L18 9v2c0 4.7-2.7 7.6-6 9-3.3-1.4-6-4.3-6-9V9l6-4.5z"/></svg>
+      Caderno de bordo · bicigrino, 2017
+    </p>
+    <h1>Um Marco no Caminho</h1>
+    <p class="lede">"Tomara que sejam boas lembranças. Certamente será mais um grande aprendizado."</p>
+    <div class="hero-route">Fazenda Coronel Delfino → Saint-Jean-Pied-de-Port → Roncesvalles → Pamplona → Logroño → Burgos → León → Astorga → O Cebreiro → Santiago de Compostela → Finisterra → Muxía → Santiago</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>+1.000 km</b>de bike</div>
+      <div class="hero-stat"><b>27</b>registros do diário</div>
+      <div class="hero-stat"><b>10 abr — 28 mai</b>2017</div>
+    </div>
+  </div>
+</header>
+
+<section class="opening">
+  <svg class="shell" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 8v3c0 6 3.5 9.5 8 11 4.5-1.5 8-5 8-11V8l-8-6zm0 2.5L18 9v2c0 4.7-2.7 7.6-6 9-3.3-1.4-6-4.3-6-9V9l6-4.5z"/></svg>
+  <p>"Aqui pretendo guardar as impressões que surgirem em minha cabeça nesta aventura que, não sei bem porque, habita em minha mente já faz um bom tempo."</p>
+  <div class="sign">— primeira anotação do blog</div>
+</section>
+
+<div class="timeline-head">
+  <h2>O diário, dia após dia</h2>
+</div>
+
+<main class="timeline" id="timeline"></main>
+
+<section class="closing">
+  <svg class="shell" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 8v3c0 6 3.5 9.5 8 11 4.5-1.5 8-5 8-11V8l-8-6zm0 2.5L18 9v2c0 4.7-2.7 7.6-6 9-3.3-1.4-6-4.3-6-9V9l6-4.5z"/></svg>
+  <h3>ULTREYA</h3>
+  <p>Da Fazenda Coronel Delfino até o fim do mundo em Finisterra, e de volta a Santiago. Obrigado a todos que acompanharam o caminho.</p>
+</section>
+
+<footer class="site-footer">
+  Histórias e fotos originais do blog <a href="https://marconocaminho.wordpress.com/" target="_blank" rel="noopener">marconocaminho.wordpress.com</a> — reorganizadas aqui em ordem cronológica.
+</footer>
+
+<script>
+const posts = [
+{
+  dateShort:"10 ABR",
+  year:"2017",
+  place:"Fazenda Coronel Delfino",
+  title:"Ponto de partida",
+  text:`<p>Daqui inicio a jornada e para cá pretendo retornar em breve. Este é o visual que me recoloca sempre na posição que preciso estar: na origem de tudo e na contemplação do todo.</p>
+  <p>Fazenda Coronel Delfino, onde realmente nasci e onde aprendi a andar com as próprias pernas. Daqui, meses antes da decisão, tentei entender o que realmente poderia me levar a essa jornada maluca, tentando conviver 3 semanas só comigo mesmo. Se esperava entender, posso agora afirmar com certeza: não consegui descobrir um motivo forte o suficiente para ser a razão, a causa dessa decisão. Incrível…</p>
+  <p>Mesmo assim, sei que preciso ir e vou.</p>`,
+  images:["https://marconocaminho.wordpress.com/wp-content/uploads/2017/04/cropped-entardecer-1.jpg?w=900"],
+  videos:[]
+},
+{
+  dateShort:"4 MAI",
+  year:"2017",
+  place:"Sobrevoando o Atlântico",
+  title:"Meu lado masoquista…",
+  text:`<p>Agora em pleno vôo, saindo para o Atlântico.</p>
+  <p>Para algumas pessoas isso pode até parecer trivial mas considerando que esta é a primeira vez que me afasto da empresa e do trabalho por tanto tempo, que estou prestes a fazer 60 anos, que estou sozinho, que praticamente não treinei e na verdade, quase que evitei planejar os detalhes desta viagem e os caminhos que farei, acho que não tem como deixar de ter um nó preso na garganta e um frio correndo na espinha.</p>
+  <p>A bike mandei revisar na semana retrasada e depois disso só fui lembrar dela ontem a tarde, quando a empacotei numa caixa de papelão arranjada na loja. Tomara que a belezinha esteja bem no compartimento de bagagem e que não tenha esquecido nada no chão da garagem do prédio. O que poderia dar errado??? Melhor não pensar agora. Só vou saber em Pamplona. Melhor ainda, só na França.</p>
+  <p>Há alguns meses venho vendo alguns vídeos no YouTube. Li 2 livros sobre o caminho, mas a hora que percebi que o contrato estava fechado mesmo, foi quando peguei a credencial na associação dos amigos do caminho de Santiago, lá em São Paulo. Aqueles quadradinhos tinham que receber um carimbo!!!. Um gesto simples com um significado enorme para meu cérebro. Coisa de louco. Quadradinhos para serem carimbados… acho que é trauma do trekking e das corridas de aventura. Só preciso de um mapa com PCs e quadradinhos.</p>
+  <p>Mas nem com o contrato fechado consegui ligar o meu planejamento. Neste assunto, quando estava a 120 dias da viagem, antes mesmo da passagem comprada, disse para mim mesmo: "quando faltarem 90 dias começo um treino mais forte. Por enquanto vou só pedalar para a fazenda no final da semana". A verdade é que nos últimos 90 dias, fui umas 4 ou 5 vezes para a fazenda e nas últimas 3 semanas nem olhei para a bike.</p>
+  <p>Esse desprezo pela preparação porém, não significa que não tenha pensado todos os dias no caminho. E aí é que está o lado masoquista da coisa. Como será a chegada? Será se consigo uma van compartilhada de Pamplona a Saint Jean Pied de Port, 70 km de Pamplona, na França, início do caminho? Chego as 10, pego um táxi, lá pelas 13 estou na cidade e durmo lá para sair logo cedo para uma subida nos Pirineus de mais de 1.000 metros em 17 km, chegando em Roncesvalles já na Espanha a cerca de 30 km.</p>
+  <p>Surpreeesaaaaa: temperaturas mínimas próximas de 0 grau em Roncesvalles logo pela manhã. Nossa!! Acho que vou mudar meus planos. Chego na França de táxi, monto a bike, pego meu carimbo e me mando subir o Pirineus para aproveitar a temperatura mais alta do dia, sem dizer que anoitece só lá pelas 21:00h. Será??</p>
+  <p>É o que vou ver amanhã. Hoje preciso dormir sentado, apertado neste avião.</p>
+  <p>Vai dar tudo certo…</p>`,
+  images:["https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-1493842851151.jpg?w=900"],
+  videos:[]
+},
+{
+  dateShort:"4 MAI",
+  year:"2017",
+  place:"Avião → Madri",
+  title:"PQP…#€@¥$#%@#",
+  text:`<p>Primeira provação quase no fim… classe econômica é f…</p>
+  <p>10 horas neste branquinho é pra bunda nenhuma aguentar calada. Sem dizer que para mim é meia noite ainda e esses espanhóis insistem que já são 5 da manhã.</p>
+  <p>Quem roubou minha noite de sono?! Quero minha caminha…</p>
+  <p>A seco não é fácil. Na volta vou pedir um sossega leão para a Amalia.</p>
+  <p>Madri em meia hora. 3 horas de espera em Bajaras e mais uma até Pamplona.</p>
+  <p>Vou ver se compro minha droga lá: 4G NA VEIA</p>`,
+  images:[],
+  videos:[]
+},
+{
+  dateShort:"5 MAI",
+  year:"2017",
+  place:"Saint-Jean-Pied-de-Port",
+  title:"Perrengue…",
+  text:`<p>Se perguntar o que pode dar errado quando não se planeja bem, a resposta é óbvia: tudo.</p>
+  <p>Decidi chegar rápido em SJPdP pois a previsão para os próximos dias era de chuva e muito frio. Subir o Pirineus com frio ia ser punk, além do que, fazer 27 km numa tarde seria baba… Ha…ha…ha….</p>
+  <p>Peguei um táxi para rodar os 80 km, mesmo tendo que pagar 100 euros, já que não tinha ninguém para dividir a conta. Chegamos umas 11 horas em Saint Jean.</p>
+  <p>Cidade pequenininha cheia de francês, lógico.</p>
+  <p>Tiro minha caixa da bike do carro, pneus murchos para não estourar no voo e… Onde está minha bomba???. Alguém tirou minha bomba na manutenção e não colocou de volta.</p>
+  <p>Bom, vou comprar outra assim que montar a bike e pronto.</p>
+  <p>Nisso um senhor começa a gesticular na janela e em francês tenta me dizer algo que entendi ser para não deixar a caixa de papelão na rua.</p>
+  <p>Gesticulei de volta dizendo que OK e pensei: "bem que dizem que francês é bicho estressado e mal educado".</p>
+  <p>Não bastando, o francês sai de casa, me diz algo que é lógico, não entendi, e vai na oficina de turismo em frente.</p>
+  <p>Sai uma mulher que falava espanhol e me diz que realmente não posso deixar a caixa ali, me orienta onde deixar o lixo e diz que se eu tiver que comprar uma bomba, só depois das 14 pois as lojas todas fecham as 12 para almoço… Legal né??? Além do que a loja fica a 1 km do local.</p>
+  <p>Carregar bike de 12 kg, com mais 10 de bagagem realmente não estava nos meus planos.</p>
+  <p>Nisso o francês sinaliza para mim para que eu espere ali, como se eu pudesse sair correndo… Uns 15 minutos depois retorna com uma bomba e diz que também já foi ciclista e sabe a encrenca que me meti. Pelo menos é o que acho que ele falou.</p>
+  <p>Não bastando, enquanto estava enchendo os pneus, ele pica todo o papelão da caixa e o coloca em seu carro.</p>
+  <p>Em seguida faz questão de mostrar sua casa que está reformando, enche as garrafinhas de água, diz que tem 3 filhos e que a casa é para temporada. Me leva para o bar da frente onde tem um amigo, o Lui, que fala espanhol e me ensina como chegar ao caminho.</p>
+  <p>Finalmente me paga um café e me deseja um bom caminho.</p>
+  <p>Obrigado meu amigo Emílio. Fico lhe devendo essa. Franceses são boas pessoas…</p>
+  <p>Saio no pedal e decido esperar a loja abrir, já que não dá para contar com a sorte… Cara precavido não?!!</p>
+  <p>Na ansiedade de começar o caminho, resolvo não almoçar já que havia comido bastante no voo e,,, 27 km passam muito rápido.</p>
+  <p>Minha nossa. Quem faz corrida de aventura sabe que a subida de Campos de Jordão é a mãe das subidas, com seus 10 km, sem parar. Achei a avó das subidas.</p>
+  <p>20 km de subida muito íngreme, indo de uns 200m até mais de 1400m. Nem precisa dizer que depois de uns 15 km e umas 3 horas da saída, a câimbra me pegou em cheio. No mínimo umas 7 paradas para fazer a perna voltar ao normal e meu organismo tentar se recuperar.</p>
+  <p>No meio desse inferno, dois italianos, Pietro e Sérgio, vêem meu sofrimento e fornecem uma barra de cereal e um pó para misturar com água para ajudar na recuperação. Eta barrinha saborosa.</p>
+  <p>5:30h depois chego em Roncesvalles e para fechar o dia, não tem mais vaga no albergue. Quase chorei quando o hospitaleiro me disse que o hotel era uns 3 km adiante. Até pedi para que me deixasse dormir no chão, mas acho que ele não entendeu nada.</p>
+  <p>Fui me arrastando até o hotel, tomei um super banho quente e uma garrafa de vinho sozinho. Um tramal e cama.</p>
+  <p>Acho que chega. Boa noite.</p>`,
+  images:["https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1725437081.jpeg?w=900"],
+  videos:[]
+},
+{
+  dateShort:"5 MAI",
+  year:"2017",
+  place:"Roncesvalles",
+  title:"Ah!!! essa ansiedade…",
+  text:`<p>Segundo dia. E a ansiedade ainda toma conta de mim. Não consigo pensar no caminho sem fazer contas. Hoje pretendo chegar a Pamplona, a uns 40 km adiante.</p>
+  <p>Levantei às 5:30 mas vi que o café só a partir das 7:30 no hotel. Tudo fechado e a bike está trancada na garagem. Foi bom pois percebi depois que o movimento de peregrinos só começa mesmo bem mais tarde.</p>
+  <p>As pernas ainda doem da jornada de ontem mas espero que ao iniciar a pedalada, as coisas melhorem. Também espero que no transcorrer da jornada, o condicionamento melhore muito pois minha meta é fazer 60 km por dia, o que não é pouco.</p>
+  <p>Uma coisa é certa: o foco no desafio neste momento tira de nossa mente os problemas do cotidiano.</p>`,
+  images:["https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-526144244.jpeg?w=900"],
+  videos:[]
+},
+{
+  dateShort:"6 MAI",
+  year:"2017",
+  place:"Pamplona",
+  title:"Linda Pamplona…",
+  text:`<p>As dores realmente diminuíram mas a cada subida, mesmo leve, preferia um empurra bike.</p>
+  <p>Parece que a ansiedade diminuiu um pouquinho pois nunca andei tanto tempo em primeira marcha, fazendo 5 km/h. A sorte é que tinha muuuuita descida e na medida fiz um bom tempo até Pamplona.</p>
+  <p>Impressionante a quantidade de peregrinos logo nos primeiros 20 km. A dica de instalar uma sineta na bike foi excelente. Posso avisar quando me aproximo e as pessoas não se assustam.</p>
+  <p>Interessante é que encontrei pouquíssimas bikes. Na verdade, só um grupo de italianos com 3 ciclistas.</p>
+  <p>Nos 20 km finais a onda de peregrinos desapareceu e só cruzei com alguns que provavelmente saíram muito cedo ou que estavam em albergues mais ao meio do caminho.</p>
+  <p>Cruzei com meus salvadores da etapa dos Pirineus, Piero e Sérgio, desejamos um buen camino, e provavelmente não nos vemos mais.</p>
+  <p>Desta vez fui mais precavido, abasteci com muita água, comprei um jamon para salgar a boca e umas barrinhas de cereais. O picnic foi bom.</p>
+  <p>Cheguei umas 13:30 na entrada de Pamplona, uma cidade que vale a pena ser visitada. Na verdade, uma fortaleza construída no império romano. Linda e limpa.</p>
+  <p>Fui seguindo a sinalização do caminho, toda marcada com placas metálicas nas calçadas, a cada 10 m, quando resolvi parar já estava a uns 5 km do centro, que ficou para trás.</p>
+  <p>Finalmente consegui lugar num belo albergue, a 10 euros, com quarto coletivo, claro, e com estrutura para lavar e secar roupas.</p>
+  <p>Para variar, fui almoçar o menu do peregrino, que é muito bom e sempre vem acompanhado de vinho. Uma garrafa inteira novamente, só para mim… Tomei e fui dormir das 15 as 18.</p>
+  <p>Acordei com sentimento de fraqueza e febre, o que deve ter sido amplificado pela chuva que caía e pelo frio repentino.</p>
+  <p>Resolvi pegar um ônibus e ir ao centro de Pamplona comprar algo para reforçar as defesas. Vitaminas, pílulas para câimbras e vitamina C.</p>
+  <p>Também comprei um plano de internet de 2 giga, 4g, por 20 euros, já que a Vivo estava cobrando SÓ o equivalente a 10 euros por dia, num roaming automático. Dá para acreditar?</p>
+  <p>Voltei para o albergue, tomei meu coquetel e fui dormir.</p>
+  <p>Outra dica fabulosa: tapa ouvidos. Foi um festival de ronco e eu provavelmente fiz parte da orquestra. Com meus ouvidos tapados, a noite foi espetacular.</p>
+  <p>Acordei cedo, com muito frio mas o tempo parece que está limpo. Vamos ver.</p>
+  <p>Vou procurar algum lugar para comer e minhas dores e fraqueza, parece que não incomodarão hoje.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-889537773.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1089070752.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1983160071.jpeg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"7 MAI",
+  year:"2017",
+  place:"Saída de Pamplona",
+  title:"50 km, 8 horas…",
+  text:`<p>Com paradas, nada mal. Meta atingida.</p>
+  <p>Mas não sem antes ter uma crise de ansiedade logo nos primeiros quilômetros de Pamplona. Parece que quando se acorda o hormônio que regula a ansiedade está a toda. Saio para o café no bar, que não permite entrar com a bike. Fico cabreiro em deixá-la fora e sigo sem café. Em seguida percebo que também esqueci de encher as garrafas de água.</p>
+  <p>5 km depois percebo que a jornada será dura pois a subida que enfrentarei é de arrebentar. O coração começa a bater muito forte e todo pedal passa a ser um sacrifício. <strong>Quero minha mãe!!!</strong></p>
+  <p>Adivinha quem passa por mim nessa hora? Piero e Sérgio, os italianos. Cacete, esses caras só me vêem arrebentado, deitado na beira do caminho!!!. E eu que achei que não os veria mais.</p>
+  <p>Digo que está tudo bem e novamente desejamos um bom caminho. Também passa uma brasileira, Isabel, que fica e conversa um pouco, dizendo que também foi atacada por surtos de ansiedade mas como estava a pé, já conseguiu segurar a onda com o tempo maior de caminhada.</p>
+  <p>Respiro fundo, deixo o coração acalmar e sigo pedalando lentamente. Alguns quilômetros adiante um vilarejo muito bonito tem um bar onde todos estão fazendo seu café da manhã.</p>
+  <p>Peço uma tortilha, 2 cafés, uma banana, uma maçã, um isotônico e para fechar, um bocadilho de jamon com queijo para levar. Encho minhas garrafas com água e sigo em frente.</p>
+  <p>Puta subida, mas sem batedeira consigo fechar na boa. Cansado mas íntegro.</p>
+  <p>No final da subida, uma das homenagens aos peregrinos que é símbolo do caminho. Valeu o sofrimento.</p>
+  <p>A partir daí uma descida na mesma proporção da subida, com muita pedra. Se a bike aguentar até o fim será milagre…</p>
+  <p>A partir desse ponto uma sucessão de cidadezinhas, que por ser sábado, estavam muito tranquilas e muita paisagem bonita. Algumas cidades com seu barzinho e mercadinho abertos e com peregrinos fazendo sua boquinha. Para variar, do lado de uma igreja de mais de 1.000 anos.</p>
+  <p>O engraçado é que os peregrinos andam em onda, e depois de uns 20 km, passei a pedalar sozinho por muito tempo, sem absolutamente ninguém no meio das trilhas.</p>
+  <p>Também deu para perceber que o caminho de Santiago é feito de ….. caminhos, não de estradinhas. É incrível mas quando se vê uma estrada à frente, não é que as setas apontam para uma trilha espremida no meio do mato?!!! É comum passarmos no fundo das casas, na beira de estradas, em trilhas estreitas no meio de matas ou em passagens no meio de plantações.</p>
+  <p>São tantos os vilarejos pelo caminho que para mim é impossível lembrar o nome de todos. Um lugar porém chamou a atenção pois encontrei uma fonte que ao invés de água, fornece vinho. Sensacional a fonte de Irachi.</p>
+  <p>Como já tinha rodado 40 km, e o vinho deu mais um up no ânimo, resolvi bater até Azqueta, onde Pablito reside e presenteia todos os peregrinos com um cajado. Hoje ele não estava em casa. Vamos ver amanhã.</p>
+  <p>Também vale anotar que fui passado por um ciclista. Raro isso. O miserável tinha uma mochila nas costas que mais parecia um camelback, e passou pedalando sem parar numa subida que para mim estava fora de cogitação. Uma falta de respeito para com o velhinho mal treinado.</p>
+  <p>Para aqueles que estão planejando um dia estar aqui e também não estão no auge da forma, considere que o caminho será feito a pé, empurrando a bike, por pelo menos 10% da distância total, o que não é pouco. A sapatilha estou apresentando. Não tragam peso desnecessário.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1265789859.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1255848053.jpg?w=900"
+  ],
+  videos:["https://video.wordpress.com/embed/TWH33fsT?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"]
+},
+{
+  dateShort:"7 MAI",
+  year:"2017",
+  place:"Logroño → Ventosa",
+  title:"Uma dia para comemorar…",
+  text:`<p>Dia lindo, domingo, céu limpo, sol a toda, 16 graus, vamos nós.</p>
+  <p>Algum sobe e desce no começo, mas no geral dá para tocar. Passados uns 5 km, uma planície maravilhosa, pronta para pedal e vamos nós.</p>
+  <p>Vocês não vão acreditar quem encontro no meio do trecho: meus amigos italianos, Piero e Sérgio… Cacete… Esses caras acordam às 6 e param às 18. Não é possível!!!.</p>
+  <p>Pelo menos desta vez não me encontraram estrebuchando no chão. Acho que será a última vez que nos cruzamos. Estou muito tranquilo e o relevo está ajudando bastante.</p>
+  <p>Uma coisa eles me fizeram refletir: o que realmente importa quando definimos e adotamos a meta, é o tempo que nós dedicamos a ela e não a energia que despendemos. Tem nexo: mesmo os andarilhos, com menos capacidade de velocidade, conseguem andar tão rápido ao final da jornada, quanto os bem equipados, que mesmo podendo desenvolver velocidades muito superiores em alguns momentos, se não tiverem a dedicação como lastro, ficarão para trás. Acho que isso é uma lição para nossas vidas. Vemos isso todos os dias, principalmente naqueles que estão convictos e fazem de suas jornadas uma dedicação absoluta. Eles vencem mesmo com suas aparentes deficiências.</p>
+  <p>No meio do caminho, paro para comprar um pão, queijo e jamon, além de um energético. Prefiro não comer aí e esse manjar vai me render duas refeições até eu parar. Encontro uns brasileiros de Minas e de Floripa, troco umas conversas e sigo.</p>
+  <p>Poucas subidas hoje e muita uva e uma cultura que não consegui identificar. Acho que trigo ou cevada… Sei lá…</p>
+  <p>Depois de uma subida punk, sinto que preciso ver o celular e lá está a Amalia postando, naquele momento. Aproveito para fazer uma ligação e mato parte de minha saudade. Foi muito bom.</p>
+  <p>Logroño é a capital da província de Rioja. Muito bonita e para variar, muito, muito limpa. Aqui não se aplica as premissas do caminho. O caminho é perfeito, asfaltado, e a saída é num parque lindo, maior que o Ibirapuera. Como é domingo, as famílias se reúnem para fazer churrasco. Aí que fome!!!</p>
+  <p>A saída também não é parecida com o que vemos no caminho. Até a saída da cidade, o caminho também é asfaltado. Incrível.</p>
+  <p>Rioja é a região do melhor vinho espanhol. Uva para todos os lados.</p>
+  <p>A cota de quilometragem estava quase cumprida mas resolvi tocar. Fui a Navarreta. Uma cidadezinha do tamanho de São Manuel mas dá uma olhada na igreja que encontrei lá.</p>
+  <p>Enorme, linda, antiga, rica, espetacular, de arrepiar.</p>
+  <p>Acho que o altar é todo folheado a ouro. Como pode?</p>
+  <p>Passei pela praça e vi uma placa com uma paella com arroz selvagem… Quase não resisti, mas como ainda estou com gás, vou tocar mais alguns quilômetros até Ventosa, a uns 10 km. Quero fazer valer a premissa de dedicar tempo, não energia.</p>
+  <p>Mas aquela paella não me saiu da cabeça….</p>
+  <p>Cheguei à Ventosa após um pneu furado e morrendo de calor.</p>
+  <p>Acho um bar e meu novo amigo Heitor me serve 1, 2, 3 chopps… Ao final, o que ele tem no cardápio??? Paella de arroz selvagem………. Uau…!!!. Desce mais um enquanto espero.</p>
+  <p>Para finalizar, quase 70 km em 8 horas. Foi muito bom. Levantou o moral…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1318847195.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-267715366.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1208633672.jpeg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"7 MAI",
+  year:"2017",
+  place:"Albergue do caminho",
+  title:"Um albergue.",
+  text:`<p>Para quem quer saber como funciona um albergue, me dá vontade de trazer a família.</p>
+  <p>Tá certo que teremos que dividir um quarto com 10 pessoas desconhecidas, cada um de um país, homem e mulher juntos, mas até que é legal isso.</p>
+  <p>O jeito é chegar antes para não ficar com a cama de cima.</p>
+  <p>Também tem um probleminha no banho. São apenas 3 chuveiros para homens. Bons, quentinhos, limpinhos, mas procure não pegar o horário do rush.</p>
+  <p>Peidar só para aqueles que sabem que todo mundo peida, então porque vou peidar baixinho. Ou então puxa a descarga enquanto peida, uai. Disfarça bem. Tem aqueles que ficam ouvindo para ver se não tem ninguém no banheiro…</p>
+  <p>Comida dá para fazer ou comprar nas máquinas de auto atendimento. Mas com os restaurantes, a qualidade e o preço da cozinha local, nem pensar!!!</p>
+  <p>Wi-Fi gratuito… Como acha que estou postando tudo isso rapidinho?!!!</p>
+  <p>Se olhar a área de lazer, vai ver que todos posam que estão em Palma de Maiorca.</p>
+  <p>E para concluir, veja a lavanderia à disposição.</p>
+  <p>Secadora e tudo mais… A 10 euros a diária???? Num tá bão?!!!</p>
+  <p>Minha bike tá guardadinha lá… Como vê, sou o único.</p>
+  <p>Tá certo que precisa mostrar a credencial de peregrino carimbada nas passagens anteriores, mas já pensei nisso: vamos de carro, carimbando tudo quanto é credencial pelo caminho. O duro vai ser convencer que o Benício, o Lucca, a Lala, a Maricota e principalmente a Giulia e a Lorena estão fazendo o caminho…</p>
+  <p>Alguém tem alguma sugestão?</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1654003398.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-272965997.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2048203796.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1292527108.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1371875058.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1620013228.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1612397631.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"9 MAI",
+  year:"2017",
+  place:"Rumo a Burgos",
+  title:"Dia de Armstrong",
+  text:`<p>Hoje o dia foi um sucesso, pelo menos até agora. Fiz 79 km, e faltando uns 10 km, nem botei o pé no chão. Estava feliz até encontrar umas subidas que, pelo amor dos meus filhinhos!!! Até dava para pedalar mas forçar para quê?!</p>
+  <p>O caminho é uma surpresa todos os dias. Na região de La Rioja e agora em Burgos, aquele caminho forjado por trilhas se transformou em pequenas estradas, com um relevo ameno. Mais chato que o anterior mas muito interessante por causa das dezenas de cidades pequenas por onde se passa.</p>
+  <p>O impressionante é que o modelo é sempre o mesmo: um lugarejo a cada poucos quilômetros, com poucas casas, alguns bares para peregrinos e um ou mais albergues, e sempre uma grande igreja. Quando digo grande, é grande mesmo. Nada de capela.</p>
+  <p>Quando se entra na igreja, um grande altar, muito ornamentado. Procurei fotografar alguns pois para mim é inacreditável e me remete aos tempos da idade média. Esses caras tinham a fé como motor da economia. Simplesmente impressionante.</p>
+  <p>Não tem um único lugar sem pelo menos uma igreja, quando não tem mais, esteja a 3, 5 ou 10 km de distância uma da outra.</p>
+  <p>Se dei sorte na viagem, o mesmo não aconteceu com o albergue e muito menos com a comida do albergue. Os pratos maravilhosos que comi antes, se tornaram um macarrão reboque, uma sopa de pão velho e um bife de porco, frio, escondido debaixo de uma salada sem tempero, com batatinhas encharcadas. O vinho fui tomar no bar ao lado. San Juan de Ortega nunca mais.</p>
+  <p>O lado bom foi uma boa conversa com Rafael, um paraibano muito gente boa, que está viajando a pé. Está meio avariado mas vai conseguir chegar. Força Rafael. Dei o endereço do blog para ele acompanhar.</p>
+  <p>Para variar, falamos de política, contra Lula e Dilma, mas a conclusão é uma só: vamos fazer a nossa parte e não estressar pelas escolhas desse povo sem cabeça. Sucesso nos negócios, sucesso nas profissões, não interessa onde, Brasil ou Conchinchina.</p>
+  <p>Por falar nisso, é triste ver o que brasileiros são capazes de fazer em um ponto de descanso do caminho. Dá vergonha.</p>
+  <p>E eu me preocupar com eles? Nem ferrando…</p>
+  <p>Coisas legais aconteceram no caminho.</p>
+  <p>Conheci dona Maria do Rosário saindo de uma igreja (só podia…) que puxou papo e falamos sobre os filhos dela, meus netos, o pão que ela estava indo buscar na melhor padaria da cidade, que deve ser a única, e mais uns 10 minutos de prosa. Ao final me disse que gostou do meu espanhol e queria saber de onde eu era… Que coisa!!!!! Tô podendo…</p>
+  <p>Tentando visitar a igreja que tem um galinheiro dentro, encontrei um brasileiro de bike, o Jean, de São Bento do Sapucaí, que disse que fazia mais de 100 km por dia e fiquei assustado. Também pudera: bike elétrica!!! Assim até eu. Ficamos no papo mole e ele seguiu, já que juntos seria impossível. Ainda não estou com essa força toda.</p>
+  <p>Outra coisa interessante que se vê por aqui, é a quantidade de ninhos de cegonha nos telhados das igrejas. Acho que de certa forma todos nós já passamos por aqui algum dia quando éramos crianças.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1733205842.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1510190726.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-42943986.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-924857001.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/img_20170508_123322978.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1789008052.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-354822668.jpeg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"10 MAI",
+  year:"2017",
+  place:"Rumo a Castrojeriz",
+  title:"Acorda mal dorme bem…",
+  text:`<p>Lá pelas 5:30 levantei, afinal, 2 vasos sanitários para mais de 20 beliches lotados não ia dar certo e eu gosto de caprichar quando levanto.</p>
+  <p>Fui devagar pois estava fazendo 6 graus lá fora e ir no banheiro nessas condições não é fácil.</p>
+  <p>Às 7, o general do albergue sai abrindo as janelas e chacoalhando quem ainda está dormindo… Exército ou é para lembrar quando a vó fazia isso para ir pra escola???</p>
+  <p>7:30, com gorro, luva e calça comprida, lá estava eu a pedalar.</p>
+  <p>3 km a frente, uma nova cidade e alguns albergues muito ajeitados e uns cafés da hora!!! Parei e pedi um bocadilho duplo, um suco, um café e uma empanada. Show… Bocadilho preparado com capricho e metade foi para o lanche do almoço.</p>
+  <p>Tudo meu… Agora voltamos à realidade. O pesadelo já foi.</p>
+  <p>Pedal em marcha, subida com muita pedra no começo, mas no geral muita estrada boa, longas descidas e a onda tradicional de peregrinos que acordam cedo em cada cidade.</p>
+  <p>A 10 km começo a ver um vale com longas retas. A partir daí, a província de Burgos mostra o que realmente é: uma mesa toda plantada com diversas culturas. O pedal tende muito.</p>
+  <p>Numa das poucas subidas que encontrei, uma cena do caminho: uma família acompanhando um cego fazendo a pé o caminho. Para quem está vivendo isso, entendi que não deve fazer tanto efeito. Para quem está aqui, isso é simplesmente impressionante. O que leva uma pessoa a esse desafio? No dia anterior vi caso semelhante, com uma mulher com deficiência no apoio da perna direita e, com esforço, jogava a perna adiante para travá-la, andando com bastante dificuldade, sendo que a perna esquerda movimentava normalmente. O Fran deve saber do que se trata.</p>
+  <p>800 km desse jeito????</p>
+  <p>Pessoal… levantem a bunda da cadeira e vivam… Qual é o propósito que move essas pessoas?!!!</p>
+  <p>Em Burgos, uma visita à catedral. Enorme…</p>
+  <p>Lá um cara me pediu para tirar a bike lá de dentro. Quase rebatido: "Deus proibiu? Porque os outros podem? Tem ideia da dificuldade de trazer minha magrela até aqui pela tonelada de degraus que tem lá fora? Quer ajudar a levar de volta?". Fingi que não entendi e continuei tirando minhas fotos, com minha bike.</p>
+  <p>Esse é o problema do terceiro escalão em diante: acham que mandam. Como sei que Ele não se importaria, desconsiderei.</p>
+  <p>A partir de Burgos, a capital da província, um chapadão. Me senti muito muito bem. Uma sucessão do mesmo: cidadezinhas, igrejinhas e muita área agrícola, toda cultivada. Vocês iam se encantar com a riqueza da região.</p>
+  <p>Lá pelo meio dia, fiz os 50 km e pensei que se batesse nos 70 seria muito legal. Cheguei até a cogitar um recorde: 100 km.</p>
+  <p>Na verdade queria parar lá pelas 15 e botar as coisas em ordem: roupa, blog, zap, etc. Minha meta estaria cumprida.</p>
+  <p>Pensei: fazer a partir dali o mesmo tanto que tinha feito até aquele momento? Nem pensar.</p>
+  <p>Mas a planície continuava e eu fui me sentindo muito bem.</p>
+  <p>Saindo de Castrojeriz, que aliás também tem uma igreja belíssima, encontro uma subida alucinante de uns 200 m de desnível, por 1 km de distância. Minha nossa!!!</p>
+  <p>Mas chegando perto decidi: vou subir pedalando…</p>
+  <p>Cheguei ao topo e 2 bicigrinos me fotografaram. Cumprimentei e percebi que eram brasileiros. Rafael e Edimilson, de Brasília e Espírito Santo. Ficaram assustados com o velhinho…</p>
+  <p>Trocamos umas fotos e eles saíram, dizendo que tinha um outro brasileiro adiante com uma bike elétrica. O Jean que encontrei ontem.</p>
+  <p>Tomei uma água e saí uns minutos atrás deles. Uma descida e tudo plano à frente. Passei a dupla e 15 minutos depois encontrei o Jean com sua eletro-bike.</p>
+  <p>Não resisti e me aproximando já gritei: se não andar eu empurro.</p>
+  <p>Batemos um papo e combinamos que na descida eu ficava na minha tocada e na subida ele passava com o motor.</p>
+  <p>Não o vi mais… Desculpa aí hein Jean… Tomara que nos cruzemos novamente.</p>
+  <p>Mas a sensação de bem-estar foi incrível. Meu plano de parar às 15 agora mudou para parar depois dos 100.</p>
+  <p>Uma coisa na cabeça: escolher bem o albergue que iria parar. Quando deu 100 km, vi que na próxima cidade tinha um albergue da rede Casa Rural, ou coisa parecida. Parece que é muito bom.</p>
+  <p>Achei o dito cujo, chamado Dom Camino, e me convenci a alugar um quarto só para mim… Eu merecia… Uma recompensa pelos 110 km e uma compensação pelo albergue mal escolhido no dia anterior.</p>
+  <p>25 euros ao invés de 10 pelo coletivo, para compensar praticamente um ganho de dois dias em relação à meta inicial, não me parece um pouco exagerado.</p>
+  <p>Logo de chegada um chopp sensacional e em seguida, um banho numa banheira quentinha, toalhas de verdade, duas taças de vinho e uma porção de morcilla de fazer inveja. Não tenho foto pois nem deu tempo de subir no quarto pegar o celular.</p>
+  <p>No jantar conheci o Paulo e a Fabíola, casal de jovens, brasileiro e boliviana, que moram e trabalham na Itália. Uma conversa de peregrino cheia de boas reflexões.</p>
+  <p>Paulo: assim que puder vou lhe fazer uma visita como combinamos.</p>
+  <p>Eles moram pertinho de Milão e Barlassina. Vamos ver se consigo contato com os patrícios lá da bota.</p>
+  <p>Enfim, um dia para gravar.</p>
+  <p>Qual será a novidade de amanhã?</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2130839636.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1763266928.jpeg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1531333633.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-574767009.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1483895007.jpeg?w=900"
+  ],
+  videos:["https://video.wordpress.com/embed/lco0d6VQ?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"]
+},
+{
+  dateShort:"11 MAI",
+  year:"2017",
+  place:"A caminho de León",
+  title:"O deserto…",
+  text:`<p>7:00h</p>
+  <p>A chuva não veio mas o frio chegou. Acordei no meu palácio depois de uma noite de sono sem ronco, fui no meu banheiro sem ninguém esperando na porta ou peidando e tossindo ao lado. Isso é uma boa recompensa.</p>
+  <p>Acerto o blog do dia anterior, me visto com bastante agasalho, tomo um cafézão e vamos para a lua.</p>
+  <p>Um frio do cacete mas o que atrapalha muito é o vento. Com ele não dá para desenvolver na bike e mesmo na reta, tenho que pedalar o tempo todo em marcha reduzida. Velocidade média abaixo de 12 km, e sempre num esforço razoável. Todo encapotado, faltando só uma luva que feche os dedos.</p>
+  <p>Nessa região o terreno é muito plano e o caminho se faz por estradas de terra ou caminhos ao lado das rodovias. De vez em quando entram em cidadezinhas, que agora estão um pouco mais distantes umas das outras.</p>
+  <p>Retas longas e muito monótonas. É chamado de trecho do deserto, pela monotonia e devido a não termos que ficar pensando onde colocar o pé ou na próxima subida ou descida forte que aparece à frente. Horas do mesmo caminhar numa fila de peregrinos que se perde da vista.</p>
+  <p>Acho que foi o Paulo Coelho que denominou assim no seu livro.</p>
+  <p>Isso tudo faz com que se aprofundem as reflexões de cada um. Pensamos na família, no trabalho, no passado, no futuro. A Sandrinha me acompanhou por um tempo nessa jornada. Foi bom mas triste.</p>
+  <p>Umas 2 horas depois que sai encontrei o Paulo e a Fabíola. Parei e os acompanhei a pé por uns 2 km. Muito gostoso. Tiramos as fotos que esquecemos de tirar no dia anterior, nos despedimos e segui no pedal.</p>
+  <p>Neste trecho também encontrei algo raro mas real por aqui: um peregrino a cavalo. Olha aí Camilão, já dá para vir pro caminho. Arreia o burrão aí!!!</p>
+  <p>Também passei a encontrar muito mais ciclistas, entre eles o Luiz, do Rio, que disse que já me conhecia. O Jean, da bike elétrica, dormiu no albergue dele na noite passada e contou dos dias anteriores. Já tô ficando famoso por aqui…</p>
+  <p>Passei fácil a metade do caminho e fiquei pensando no planejamento do tempo: se continuar nessa marcha, em 7 dias termino o caminho!!! Agora só faltam 350 km!!!!. E a Amalia vem só em 13 dias!!!! Se bem que ainda tem Finisterra para fazer, depois de Santiago. Mas são no máximo mais 4 dias.</p>
+  <p>Peguei os mapas e vi que teremos a partir de amanhã, trechos de muita subida. Até chegar ao famoso Cebreiro a 1300 m, saindo de 480 m.</p>
+  <p>Acho que por agora, fazer uns 50 km por dia está mais que bão…</p>
+  <p>Em El Burgo Ranero, uma cidadezinha pequena depois de Sahagún, chego e vou para o tradicional choppinho de desaquecimento.</p>
+  <p>Peguei um albergue simples mas muito bom pois são quartos pequenos e no meu só tinha um holandês. Banheiro limpo, sem baias, para 3 quartos na parte de cima do sobrado. Banho quentinho, 6:30 jantar, 8:00 cobertor, ainda dia, um frio ainda maior que de manhã, e chuva à vontade. Dormi que nem bebê… Não!!!… Lorena e Giulia acordam a cada 3 horas e eu levei 10 horas para acordar.</p>
+  <p>Novo dia.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-984211842.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-685871514.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1614029196.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1397466311.jpeg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"12 MAI",
+  year:"2017",
+  place:"León",
+  title:"León",
+  text:`<p>Se achei que o frio e vento de ontem foram fortes, hoje vi que podia ser bem pior, com chuva.</p>
+  <p>Tempo muito fechado, saí às 8:30, depois de um bom café, para variar, com bocadilho de jamon, já tradicional.</p>
+  <p>Parece que o deserto ainda não acabou. Pedal plano em caminho ao lado de uma estrada asfaltada, sem movimento.</p>
+  <p>Uma coisa interessante aqui é que parece que as cidades não têm ninguém. Não há pessoas nas ruas e também não vejo pessoas nos campos. Nas cidades pequenas praticamente não existe comércio. Há um ou outro mercadinho mas não se vê lojas. Isso só aparece em cidades maiores. Bares e restaurantes não têm muita propaganda e as pessoas ficam mais para dentro. Pelo visto há preocupação com áreas de lazer mas só as vi funcionar nos domingos. Não é nada parecido com o que temos aí, onde mesmo em Anhembi o povo está circulando. Ainda vou descobrir porque.</p>
+  <p>Neste trecho até León, poucas cidades. Caminho muito monótono.</p>
+  <p>A chuva aperta e tenho que colocar capa. O frio e o vento também aumentam. Que saco!!! Sol, nenhum. Tudo muito fechado. Dia triste.</p>
+  <p>Em Mansilla de las Mulas parei para ver a muralha que cerca a cidade. Impressionante a forma de construir esses muros.</p>
+  <p>E tome garça.</p>
+  <p>Para contradizer o que disse ontem, hoje mais um peregrino a cavalo, agora com seu cachorro. Já dá para pensar em trazer a Chayene.</p>
+  <p>Em León, nova muralha.</p>
+  <p>Ao entrar na cidade, já no centro, fui parado por um desfile de crianças, provavelmente em passeio da escola. Brincando foi uns 5 minutos de crianças passando em frente da bike. Deu uma saudade enorme dos pequenos. Brinquei com um monte deles pois estava filmando.</p>
+  <p>A catedral de León é muito bonita, pena que não pude entrar pois fiquei com receio de deixar a bike para fora.</p>
+  <p>Saindo de León, o caminho abre uma derivação e optei pelo caminho oficial indicado na placa, que acaba fazendo o peregrino ir para um trajeto urbano e em seguida ao lado de uma rodovia muito movimentada. Quando cheguei ao albergue percebi que o trajeto alternativo era aquele aconselhado pelo guia que sigo e é muito mais adequado ao que se espera do caminho. Paciência… Mais uns 10 km reencontro o caminho indicado.</p>
+  <p>Hoje rodei 60 km e continuo bastante adiantado. Parei umas 15:00h.</p>
+  <p>As montanhas que não vieram hoje certamente virão amanhã. Vamos ver no que dá.</p>
+  <p>Tomara que a chuva, ao contrário da previsão, diminua, junto com o vento e o frio. Já deu para ver que a previsão aqui é tão ruim quanto a nossa.</p>
+  <p>Agora 20:30 e o sol já bate na janela. Ainda assim, estou deitado e pronto para dormir. Boa noite.</p>
+  <p>Última imagem de hoje: um ninhal de corvos…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1375858611.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-670528053.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2142488133.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1851083674.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-9161119.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-597186991.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2061186407.jpg?w=900"
+  ],
+  videos:["https://video.wordpress.com/embed/noS6vNlX?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"]
+},
+{
+  dateShort:"12 MAI",
+  year:"2017",
+  place:"Hospital de Órbigo → Astorga",
+  title:"Orbigos e Astorga…",
+  text:`<p>8:00h, 5 graus, chuvinha fraca.</p>
+  <p>Saio devagarinho até o corpo acostumar. Rapidamente o corpo se ajusta.</p>
+  <p>Voltamos a pedalar ao lado da estrada, numa trilha um pouco apertada. Até vencer os 10 km de erro de rota vou ter que aguentar isso.</p>
+  <p>Uma hora depois estou em Hospital de Órbigo, famosa por sua ponte na entrada da cidade.</p>
+  <p>Antes da ponte acho um bar muito bem arrumado, com música orquestral a essa hora da manhã e que serviu um café fenomenal.</p>
+  <p>Alguns prazeres que não tinham nenhuma importância antes, parece que agora fazem a diferença. Um café com leite quentinho, tomado com tranquilidade e concentração, depois de 15 km de frio e chuva na bike é muito muito muito bom.</p>
+  <p>Vamos seguir que tem chão pela frente.</p>
+  <p>Órbigo vale a pena ser visitada. Uma cidade medieval. Até arena de duelo de lança tem.</p>
+  <p>A partir de Órbigo tudo volta ao normal. Cidades pequenas, limpas, igrejas, albergues nas ruas principais, estradas rurais, trilhas, montanhas e vegetação normal, sem muita plantação. Esse é o caminho. Apesar do frio e da chuva me sinto bem.</p>
+  <p>Dá uma olhada nesta peregrina. Isso é encantador. Acho que é russa e me pediu para tirar uma foto dela. Incrível!</p>
+  <p>Antes de Astorga, encontro um marco no caminho. Acho que vou mudar meu logotipo.</p>
+  <p>Chego a Astorga e é uma cidade que vale a pena ser visitada.</p>
+  <p>De cara uma ruína romana muito bonita e bem conservada.</p>
+  <p>Neste momento encontro um amigo. O cantante de Astorga. Pede um real e que acesse seu site. Olhem o que me presenteou:</p>
+  <p>A catedral de Astorga é muito bonita. Preciso comprar um cadeado para a bike para poder entrar nas igrejas sem medo de deixar as coisas sozinhas.</p>
+  <p>Com o caminho voltando a ser caminho, voltamos a refletir: essas pessoas são incríveis. Tento entender o que as trazem a isso. É comum encontrar grupos que andam juntos mas também em alguns pontos percebe-se que as pessoas vão distantes, refletindo, curtindo, cada um fazendo seu próprio caminho. Pessoas de meia idade, casais, jovens, que em alguns momentos se distanciam até quilômetros um dos outros, para caminharem sós.</p>
+  <p>Uma coisa curiosa. As cidades fazem seus muros de pedra nesta região. Aliás, constroem sua casa com pedras. Muito bonito.</p>
+  <p>Chego a 50 km e pelo meu plano, é hora de parar. Tem uma subida braba a seguir, a mais de 1000 m e está muito frio.</p>
+  <p>Apesar de cedo, 14:00h, resolvi achar um albergue e paro em Rabanal del Camino. Acho um albergue legal e vou tomar meu vinho e recuperar minhas energias. Amanhã tem uma subida animal até a Cruz de Ferro, no alto da montanha.</p>
+  <p>A bike precisa de um cuidado e faço uma manutenção geral, lubrifico corrente e peças móveis, troco a pastilha de freio da frente, que me parece está travando minha tocada.</p>
+  <p>Tudo certo, tomo uma ducha mais ou menos quente, lavo minha roupa de uso no próprio banho, coloco a secar enquanto não chove e espero a hora da ceia para comer e dormir.</p>
+  <p>Começa a chover novamente. Pela previsão, teremos mais um dia assim e depois o sol deve voltar. Tomara.</p>
+  <p>Amanhã sigo.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-776618196.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1473158414.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2044316891.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1885566744.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-928336412.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1775628703.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1443105249.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-522638653.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-52159609.jpg?w=900"
+  ],
+  videos:["https://video.wordpress.com/embed/xrqTKmJZ?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"]
+},
+{
+  dateShort:"13 MAI",
+  year:"2017",
+  place:"Dia das Mães",
+  title:"Parabéns filhos…",
+  text:`<p>É vivendo uma aventura nas terras de Quixote que tenho a oportunidade de refletir, muito longe, sobre esse ser maravilhoso.</p>
+  <p>E lá está a dona Naé, todos os dias, a me dar a força que às vezes me falta, postando-me uma mensagem de carinho, lembrando que estão todos torcendo para que eu vença o desafio… todos!!!. Não fala em nome dela mas de toda a sua família, <em>definitivamente</em>.</p>
+  <p>Dedicação permanente, paciência infinita, amor incondicional. Fazemos de tudo para cansá-la mas parece que quanto mais trabalho damos, mais energia é emanada.</p>
+  <p>E tem energia para mim, para os outros filhos e para os filhos dos outros.</p>
+  <p>Acho que a física não conseguirá explicar esse fenômeno.</p>
+  <p>Assim é a dona Naé, minha mãe querida, a quem nunca terei palavras que possam agradecer tamanha dedicação, mas é também o reconhecimento de minha esposa, que olha por meus filhos como ninguém, minhas noras, pelos meus netos queridos, minhas irmãs, pelos meus sobrinhos, minhas cunhadas e também pelos seres que têm a maternidade em sua natureza de vida.</p>
+  <p>Obrigado mamães, parabéns filhos, apesar de nem sempre o merecermos.</p>`,
+  images:[],
+  videos:[]
+},
+{
+  dateShort:"13 MAI",
+  year:"2017",
+  place:"Cruz de Ferro",
+  title:"A Cruz de Ferro…",
+  text:`<p>Tendo a cama ao lado da porta de saída do dormitório, não tinha como não acordar cedo. Mas fiquei quietinho no meu saco de dormir imaginando o que será daquela única privada para pelo menos 20 beliches cheios de peregrinos. A sorte é que em meia hora praticamente todos estão de pé aprontando-se para sair. Mais meia hora e terei o vaso só pra mim.</p>
+  <p>Acham que estou brincando??? Pura realidade.</p>
+  <p>Hoje está frio mas não tanto quanto ontem. Preparo com calma minhas tralhas, tomo um café reforçado e vamos pra luta, uma subida à Cruz de Ferro, a 1.550 m de altitude, o ponto mais alto do caminho.</p>
+  <p>A subida é tranquila mas forte, com frio mas sem vento nem chuva. Encontro a Helen, uma holandesa, e a Ana, ativista ferrenha da república de Curitiba, com quem conversamos muito no dia anterior, para variar, sobre lava jato, e sigo por uns 2 km, andando ao lado delas, concluindo nossas posições. Passamos por uma cidadezinha e sigo minha viagem sozinho.</p>
+  <p>Logo à saída da cidade, um morador vem me desejar bom caminho.</p>
+  <p>Mais 4 km e lá está a cruz. Emocionante, com muitos peregrinos em volta fazendo sua reverência.</p>
+  <p>Faz muito tempo, peregrinos do mundo todo trazem consigo uma pedra de seu lar e a depositam ao pé da cruz. Vocês podem ver onde isso está hoje e imaginar a energia desse local.</p>
+  <p>Tirei minhas 2 pedrinhas da mochila, uma da Consciência de Botucatu e outra de São Paulo, e as depositei no alto da montanha de pedrinhas, ao lado da cruz.</p>
+  <p>Que essa energia nos ilumine para o sucesso de nossos desafios, de nossa empresa e de nossas famílias.</p>
+  <p>A partir desse ponto, um downhill, uma descida de bike incrível por 20 km. O pessoal da corrida de aventura ia pirar… Muita pedra, precipícios, trilhas estreitas e um visual espetacular. Montanhas próximas ainda com um pouquinho de neve no alto, e o sol!!!!! Parece coisa de cinema. Foi só colocar a pedra no alto da cruz e o sol começou a brilhar e me acompanhou em toda a descida.</p>
+  <p>Mas foi embora depois disso, infelizmente.</p>
+  <p>Na base da montanha estava a cidade de Molinaseca, onde dei uma parada em frente à igreja, e lá estava Isabel, uma senhora falante com quem fiquei pelo menos 30 minutos conversando.</p>
+  <p>Logo chega um senhor, que gosta do papo e se junta à conversa. Me conta que seu filho está casando hoje e que é um dia de muita felicidade para ele. Também conta que já fez o caminho e me aponta as alternativas para repetir o caminho uma outra vez.</p>
+  <p>Bom papo mas tenho que seguir. A cidade é muito bonitinha, sei que tem um albergue de brasileiros aqui, mas estava fechado na hora que passei.</p>
+  <p>Na saída resolvo parar para comer um lanche que levei.</p>
+  <p>Outro senhor resolve bater papo e ficamos mais 15 minutos falando sobre os outros caminhos disponíveis. Despeço-me e 10 minutos à frente um carro para em frente para me cumprimentar e lá dentro estão os dois senhores. Parece-me que são os pais dos noivos e estão indo juntos para o casório. Felicidades amigos…</p>
+  <p>Sigo e o tempo muda novamente. Muito frio e chuva. Acho que essa mudança não me fez muito bem pois apesar da felicidade sentida no alto da cruz, sinto agora uma monotonia e tristeza que não sei bem de onde vem.</p>
+  <p>Passo por Ponferrada, onde um castelo medieval está encerrado no meio da cidade, que está em festa, e sigo um pouco mais adiante pois tenho que cumprir meus 50 km.</p>
+  <p>Num trecho rural encontro uma plantação de cerejas… Muito gostosas. Já tenho sementes para o SãoPomar.</p>
+  <p>É cedo quando consigo bater a meta, 15h, mas decidi que é hora de parar. Estou meio down, chovendo novamente, e o frio volta a atacar.</p>
+  <p>Vou tomar um vinho e descansar um pouco. Mais tarde janto e durmo cedo.</p>
+  <p>Amanhã o tempo vai melhorar e acho que meu humor também. Esse tempo ninguém merece… Faltam menos de 200 km agora.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-179625110.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-421364850.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-613530776.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1749908136.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1119564481.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-95953673.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1921580141.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1367869721.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1999143855.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1822122355.jpg?w=900"
+  ],
+  videos:["https://video.wordpress.com/embed/MekDsGH9?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"]
+},
+{
+  dateShort:"14 MAI",
+  year:"2017",
+  place:"O Cebreiro",
+  title:"Nada como o sol…ah!, o sol…",
+  text:`<p>Noite bem dormida, quarto com apenas mais duas pessoas, albergue pequeno em cima de um restaurante.</p>
+  <p>Parece que tinha pouca gente pois não vi movimento de manhã e só tinha um banheiro. Melhor assim. Os dois belgas que dormiram no quarto levantaram cedo e eu enrolei um pouco para levantar.</p>
+  <p>O plano é chegar perto do Cebreiro, uma montanha de 1.400 m, saindo de 600 m, em pouco mais de 14 km, dormir na base e subir pela manhã.</p>
+  <p>Primeira surpresa: pneu murcho. Como estava só murcho, fiquei com preguiça de desmontar e só o enchi bastante. Vamos ver até onde aguenta.</p>
+  <p>Sol mostrando sua cara, muito melhor que todos os dias anteriores.</p>
+  <p>Começo a rodar e na primeira estrada rural, mais cerejas. Não tomei café da manhã ainda e as cerejas caem muito bem, apesar da placa: "deixem um pouco para os donos".</p>
+  <p>Sigo até Villafranca e escolho um bom café para parar. Como sempre um bocadilho, café e suco. Desta vez não peço um bocadilho a mais para viagem pois vou parar em uma quitanda e comprar frutas para o almoço.</p>
+  <p>E tome pontes… É o caminho das pontes. Dá para fazer um álbum só com pontes bonitas e muito muito antigas.</p>
+  <p>No caminho, seguimos durante muitos quilômetros um rio muito bonito. A água deve estar gelada. Não resisti e fui ver…. Brrrrrrrrrr. Geladíssima.</p>
+  <p>Quando chego na base do Cebreiro sinto-me muito bem e resolvo não parar, afinal, o que são 40 km rodados até ali??? Vamos encarar mais 15 de subida.</p>
+  <p>Começo a subir e uma dupla de ciclistas vai a minha frente. Na metade, uma placa indicando bike de um lado e peregrinos para o outro. Vou para o outro… Os da bike vão pelo caminho de bike.</p>
+  <p>Terra, pedra, trilha apertada e dá-lhe sininho. Permiso… Gracias… Buen Camino…</p>
+  <p>Mais alguns quilômetros e paro para comer minhas frutas e um iogurte.</p>
+  <p>Toco adiante e chego no alto do temido Cebreiro. Visual de perder o fôlego. Faço uma onda pois ainda é cedo e resolvo ir até um cruzeiro numa montanha próxima.</p>
+  <p>Sobe mais um pouco… Quando chego lá não vejo nenhum peregrino!!! A trilha fica um pouco fora do caminho.</p>
+  <p>Uma cruz de madeira com rachaduras todas cheias de moedas encravadas por centenas de peregrinos. Incrível. Nunca tinha lido sobre esta cruz.</p>
+  <p>Fico lá uma meia hora, sozinho, pensando na vida e na Sandra. Mundão, o que esperar de você?</p>
+  <p>Na descida encontro a seta do caminho e resolvo seguir mais adiante. Para quem nem era para estar ali hoje, o que custa seguir mais um pouquinho. Alguma coisa dizia: vai mais um tanto.</p>
+  <p>Não deu pra resistir. Quase 10 km adiante, em um visual alucinante, por sobre as cristas das montanhas, uma cidadezinha, Fonfria, quase uma sede de fazenda, com dois albergues. Fui ao segundo mas voltei ao primeiro.</p>
+  <p>Atendimento fabuloso, lugar para lavar e guardar a bike, casa linda e bem decorada. Tem cama mas acabo optando por um quarto. Eu mereço né?</p>
+  <p>Quarto com aquecimento e tudo mais, banheiro, água quentinha, internet, num prédinho longe do albergue.</p>
+  <p>Banho tomado, roupa lavada, vamos à janta. Me informam que é num outro prédio um pouco mais abaixo.</p>
+  <p>Só vendo para crer. Uma cabana com cobertura de sapé, uma lareira no meio e uma baita mesa onde todos já estão se sentando. Italianos, alemães, inglês, francês… Umas 30 pessoas.</p>
+  <p>Servem vinho à vontade, uma sopa e depois um cozido com arroz, simples mas muito bom.</p>
+  <p>Mas o melhor de tudo foi a integração com todos. Com o italiano Emanuele que sentou ao meu lado, cozinheiro de alguém muito importante na Itália, que ele não falou quem era, conversamos de tudo: religião, política, natureza humana, família. E o papo se alastrou pela mesa… O que o vinho não faz…</p>
+  <p>Ao final, ligo para a mamãe e para a mamãe de meus filhos. Mato um pouco da saudade, que é grande, converso com todos e vou dormir muito feliz.</p>
+  <p>Boa noite.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-833293810.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-520039627.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-397621649.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-643876657.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-149745246.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1485642764.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-821751218.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-297872412.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1746999217.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1402316966.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-553436116.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1565201567.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-680234204.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"15 MAI",
+  year:"2017",
+  place:"Rumo a Sarria",
+  title:"Galeria de arte Natureza…",
+  text:`<p>Tentei acordar tarde para aproveitar das vantagens de estar num quarto, mas o hábito não me permite.</p>
+  <p>7 horas estou de pé. Vamos com calma… Recolho toda a roupa que ficou secando no aquecedor, arrumo melhor toda a tralha e vou tomar café. Bocadilho fraquinho perto dos bitelos que tenho recebido, mas acho que dá pro gasto.</p>
+  <p>Compro também umas frutas para o almoço e volto para o quarto para a última visita a um banheiro só meu. Daqui para frente, só comunitário. Visitas agora, só na madrugada e depois das 8:00 da manhã.</p>
+  <p>Vi que teremos uma descida boa, mas 10 km de downhill colocam qualquer Indiana no chinelo. Sensacional. Dá até dor na mão de ficar brecando e no pé de ficar de pé apoiando no pedal. Sem dizer que saindo às 9, a onda de peregrino está longe e não me atrapalha.</p>
+  <p>De vez em quando uma subida, mas o visual é incrível. Da crista das montanhas até o fundo do vale.</p>
+  <p>Pouco frio. Uns 10 ou 12 graus.</p>
+  <p>Uma coisa ficou claro: acabaram-se as igrejas desproporcionais. Agora só pequenas capelas nos povoados, com cemitério em volta. Aliás, começo a repensar nosso projeto de capela para a fazenda. Dá uma olhada nessa capela feita de pedra e telhado de pizarra. Vai durar uns 1000 anos!!!!</p>
+  <p>Fiquei pensando: as igrejas eram enormes perto da corte, onde os pecados também deveriam ser bem grandes. Imagina a catedral que deveríamos fazer nas cidades perto de Brasília!!!</p>
+  <p>A descida vai até Triacastela.</p>
+  <p>A uns 15 km da partida, reencontro Emanuele, o italiano de ontem à noite, que segue empurrando a bike quebrada. Para não perder o hábito, acompanho-o por meia hora e falamos sobre a Itália. Tem caminhos bons lá também.</p>
+  <p>Nos despedimos e ele fica com um cartão meu para avisar quando chegar a Santiago para tomarmos um vinho juntos.</p>
+  <p>Encontro também um casal com um filho de 8 meses na mochila. Incrível. Léo, se prepara pois estou vendo se acho uma mochila para duas…</p>
+  <p>A partir daí, um desfile da natureza. Creio que esta é a parte mais charmosa de todo caminho, até aqui, e só mostrando mesmo. Nem preciso falar nada.</p>
+  <p>Penso que fazer todo o caminho realmente não é para qualquer maluco, mas fazer a partir de Villafranca, de bike, ou os 100 últimos quilômetros a pé, de Sarria, é um investimento para o corpo, mente e alma, um turismo barato e uma experiência única. Uma semaninha dá conta do recado.</p>
+  <p>Passo por Ferreiros e acho que devo prosseguir, apesar de ter traçado dormir aí.</p>
+  <p>Chego ao marco no caminho. Faltam menos de 100 km agora.</p>
+  <p>Chego a Portomarín, uma cidade grande mas também acho que não é hora de parar. Muito cedo.</p>
+  <p>Que saco… Essas cidades não poderiam ter nomes mais comuns??? São João, São Paulo, Pirambóia, Botucatu…!!!!</p>
+  <p>A partir daí pego uma subidinha infernal e fico quase uma hora sem encontrar ninguém. Efeito onda.</p>
+  <p>A próxima cidade fica mais longe que imaginei mas tudo bem… Vou pedalando.</p>
+  <p>Chegando no pequeno povoado de Gonzar, procuro um albergue e no primeiro que encontrei, a recepção é feita com um sotaque conhecido. Camila me atende. Ela é maranhense, mora aqui há 4 anos, e ajuda a tocar o albergue. Já trouxe seus 4 filhos para cá e não pretende retornar.</p>
+  <p>Com a Camila, está Isa, uma romena que também veio para cá há 8 anos.</p>
+  <p>Muito gente boa, me ajudam com a bike e escolhem uma boa cama para minhas tralhas. O albergue é bonitinho e bem montado. A coisa curiosa aqui é que o vaso sanitário não é fechado. Ou seja, tem que fechar o banheiro todo para usar o dito cujo. Na hora que estava tomando banho num dos boxes, entrou alguém, fez o serviço e se foi. Deveria estar necessitado, coitado… Penso em mim amanhã…</p>
+  <p>Excelente jantar, sem foto pois o celular está me dando trabalho, uma garrafa de vinho branco para acompanhar o bacalhau, e vamos pra caminha.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1447498046.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-202599916.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1962424375.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1888007502.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1294434888.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-298998324.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1290190115.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1611899694.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1901316026.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-709035641.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1052076242.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-466734439.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-945600433.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"17 MAI",
+  year:"2017",
+  place:"Rumo a Sarria",
+  title:"Dia de inglês…",
+  text:`<p>Estou com problema para baixar as imagens no blog. Vou ver se amanhã descubro o que está acontecendo. Acho que o plano Free tem algum limite.</p>
+  <p>8:00, tomo meu café tradicional e me despeço da Camila e da Iza, que tomam conta do albergue.</p>
+  <p>Fui muito bem tratado por elas e a Camila ficou bem emocionada quando lhe desejei força para permanecer longe de sua terra, mas que o futuro de seus filhos estaria seguramente mais garantido aqui na Espanha.</p>
+  <p>Sai achando que ia ser molezinha a partir dali mas só vi subida. O visual continua muito bonito mas apesar de estar baixando de altitude, as montanhas são muitas, o que me obriga a pedalar muito na subida. Como já falei, subo a 5 desço a 30, assim levo 30 para subir e 5 para descer…</p>
+  <p>Uns 10 km à frente, enquanto enchia o pneu da bike que estava murcho, para um inglês de bike, Gerald, que me pede para ajudar a trocar a sua pastilha de freio. Faço o trabalho e ele agradece muito. Conversamos um tempo e tocamos juntos pedalando por alguns kms. O velhinho pedala bem mas acabo me distanciando.</p>
+  <p>Hoje percebi um aumento de peregrinos, principalmente de peregrinos mais jovens. Muitos em grupos. Deve ser o fato de se poder fazer só os últimos 100 km a pé para receber o certificado em Santiago.</p>
+  <p>Fico pensando que essa é uma baita dica para a sobrinhada: conhecer a Espanha e outras pessoas do mundo todo, com um custo muito baixo e uma aventura sem igual. Quem quiser companhia para uma semaninha aqui, estou às ordens.</p>
+  <p>Nesta parte do caminho, muito barzinho bem montado à beira do caminho. Muitos peregrinos tomando choppe e degustando a boa comida espanhola.</p>
+  <p>Neste trecho as igrejas são bem menores. Normais…</p>
+  <p>Vi uma casa sendo reformada e deu para ver que o Preto, nosso pedreiro, ia se ferrar aqui.</p>
+  <p>Encontro 2 espanhóis de bike, vindos direto de Barcelona com a bike, pedalando, fazendo agora o caminho e me animo a manter o ritmo deles. Que merda… Meu pneu fura novamente. Tenho que parar.</p>
+  <p>Nisso chega Gerald e me dá assistência. Conversamos um pouco com os espanhóis, que em seguida partem, e em seguida com um casal de brasileiros que também param para conversar.</p>
+  <p>Termino a arrumação e vamos todos embora.</p>
+  <p>Perco o Gerald de vista pois parei em uma igreja para pegar o selo.</p>
+  <p>Ando mais um bom tanto e ouço meu nome. Olho no bar e lá está Gerald tomando uma cerveja e esperando uma salada. Paro e peço um big chopp também e seguimos na conversa. Ele é psicoterapeuta na Inglaterra e está vindo via Santander. Já rodou 1200 km até ali.</p>
+  <p>O mais engraçado é que quer saber de que região da Espanha eu sou. Quando digo que sou do Brasil, fica admirado pois me ouviu falando espanhol fluente, segundo ele, e português também, além de conseguir me comunicar em inglês. Vocês veem que o cara é gente boa mesmo…</p>
+  <p>Ele ainda estava comendo quando parti. Nos vemos novamente até Santiago.</p>
+  <p>Mas o mais engraçado ainda estava por vir. Andei 65 km e parei num albergue bem montado mas pequeno. Albergue de Bio.</p>
+  <p>Quarto com dois beliches e fui o primeiro a chegar. Pouco depois chega o Stefan, italiano e austríaco, falando um inglês razoável e falando muito. Para se ter uma ideia da peça, ele está fazendo o caminho inverso e diz que pretende ir até uma cidade onde ele poderá pegar o avião de volta para a Áustria, mais barato. Diz que não trabalha há 2 anos e que não concorda com o mundo. Aí a conversa foi longe. Para se ter uma ideia, mostrei para ele o mito da caverna e ele ficou encantado. Vai estudar sobre isso. Nisso chega o Patrick, irlandês, que também entrou na conversa. Só faltou um baseado para elevar ainda mais o nível da conversa…</p>
+  <p>Depois dessa vou dormir que o dia promete, sem antes também prometer: vou aprender essa porra de inglês de qualquer maneira… Ano que vem, Canadá…</p>
+  <p>Ia me esquecendo… Mais um bebê de 8 meses. Alemães felizes com sua criança no caminho. Incrível. Luana, não tem desculpa agora…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-631251421.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1739919301.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1258419926.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-483046184.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1697893265.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-156847555.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1217008041.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"18 MAI",
+  year:"2017",
+  place:"Santiago de Compostela",
+  title:"Urrrrraaaaaa….!!!!!",
+  text:`<p>Cedo, uma garoa fininha mas o frio não é tão grande. Ou eu é que estou mais adaptado.</p>
+  <p>Levanto no horário de sempre mas vou lento. O maluco do Steffens está dormindo ainda. O Patrick já se foi.</p>
+  <p>Na saída, vale uma foto do Boni, dono da pousada e único funcionário, além do Steffens, doido mas gente muito boa. Deve seguir do lado avesso…</p>
+  <p>Pela altimetria, o caminho até Santiago, uns 27 km, deve ser só descendo… Entre um ponto e outro isso é verdade, só esqueceram de dizer que tinha muita montanha no meio deles. Muito sobe e desce.</p>
+  <p>A paisagem continua linda.</p>
+  <p>E a cabeça em Santiago.</p>
+  <p>O tempo passa e nem percebi que já andei 20 km, quando finalmente paro no monumento erguido quando da visita do papa. Monte do Gozo, um bom nome.</p>
+  <p>Ao fundo já se vê Santiago. Uau…!!!</p>
+  <p>Antes de chegar, parei para o café da manhã e para acalmar o coração. Mas ao chegar na praça da catedral, o ponto zero, não tem como não se emocionar.</p>
+  <p>Caramba… 800 km,.. nem consigo imaginar… é verdade… deu…</p>
+  <p>Fico ali parado, refletindo, pensando, chorando um pouquinho e de repente alguém grita meu nome.</p>
+  <p>É Emanuele, que depois de andar empurrando sua bike por 60 km, a arrumou e colocou força no pedal. Chegamos juntos.</p>
+  <p>Comemoramos, trocamos histórias e fomos juntos buscar a Compostela, um certificado da façanha, muito bacana.</p>
+  <p>Uma hora esperando na fila, mas tá lá… Guardadinho…</p>
+  <p>Combinamos nos encontrar mais à noite mas acabou não acontecendo.</p>
+  <p>Às 7:30, a missa aos peregrinos. Fui assistir e fiquei muito contente. Rezada em espanhol, inglês e português, esta parte por um padre brasileiro.</p>
+  <p>Homenagens aos grupos de peregrinos brasileiros, americanos e colombianos, entre outros que chegaram hoje.</p>
+  <p>Hoje resolvi ficar em um hotel simples, não no Parador, ao lado da catedral, e que cobra R$ 1.000,00 o pernoite.</p>
+  <p>Um banho de banheira, uma jantinha no restaurante em frente, e sono… Com os anjos…</p>
+  <p>Amanhã Finisterra…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-950695589.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-592750833.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-783013069.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2040854260.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1390881841.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1878090267.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-441989812.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-270391905.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1752557791.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-772403438.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-616511092.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1708443980.jpg?w=900"
+  ],
+  videos:["https://video.wordpress.com/embed/J7bZDo5V?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"]
+},
+{
+  dateShort:"19 MAI",
+  year:"2017",
+  place:"Finisterra",
+  title:"Finisterra….900 km…",
+  text:`<p>Primeiro, vamos direto ao assunto.</p>
+  <p>Finisterra conquistada… 900 km desde Saint Jean. Hoje 90 km de uma trilha muito dura, e 9 horas de pedal.</p>
+  <p>Valeu, mas valeu mesmo ver o sol se pondo no farol de Finisterra.</p>
+  <p>A primeira lembrança que me veio foi justamente a primeira foto que postei no blog: o pôr do sol na fazenda. Quem já viu sabe como é… Uma pintura todos os dias.</p>
+  <p>Como era previsto, acordei tarde e com isso, só fui sair às 10.</p>
+  <p>O plano era chegar próximo a Finisterra e amanhã bem cedo concluir a principal jornada.</p>
+  <p>Logo na saída, trilha e muita subida. Tempo bom mas com cara de chuva. Friozinho, mas saí sem muito agasalho. Tchau Compostela.</p>
+  <p>O caminho é muito difícil pois atravessamos um conjunto de montanhas com subidas e descidas muito fortes. A paisagem continua lindíssima. Eucaliptos com samambaias por todo lado, flores silvestres, pontes, rios… Arte pura.</p>
+  <p>Conforme me distancio de Compostela, mais montanhas, mais primitiva e mais frio, e mais chuva. Tenho que parar e me agasalhar porque a coisa pegou. Mas a paisagem mais bonita fica a cada momento.</p>
+  <p>Com isso, 2 horas depois mal tinha chegado nos 20 km e já pensava que conseguiria no máximo uns 50 hoje. Quando cheguei nos 40, achei que até uns 60 até que dava. Quando cheguei nos 60, tive que escolher entre Finisterra e Muxía.</p>
+  <p>Finisterra é meu destino. A partir daí, o vento diminuiu bastante mas o frio pegou para valer. O engraçado é que a pouco as minhas pernas estavam pedindo água e pouco depois, alguma coisa estava empurrando a bike. Senti que minhas forças voltaram rápido.</p>
+  <p>Mas mais 30!!!!! Acho que não dá. Vamos ver… Mais umas 3 horas??!! É muito. Mas me sentia muito bem.</p>
+  <p>Mais 10 km e avistei o mar pela primeira vez. Uhuuuuuu. Tô chegando!!!</p>
+  <p>Me animei e em seguida uma descida de 8 km, muito forte, me fez chegar numa cidade grande que para meu espanto, não era Finisterra mas Cee.</p>
+  <p>Só me dei conta que ainda faltava um bom tanto quando vi uma placa apontando mais 12 km para o destino. Tranquilo, no nível do mar, só plano…</p>
+  <p>Tranquilo?!!!! De repente a trilha vira para um beco e daí para subidas muito fortes e cheia de pedras pelo meio da mata.</p>
+  <p>Mas agora nem que eu vá engatinhando eu não paro. E não deu outra… Cheguei ao meu destino.</p>
+  <p>De cara acho uma pensão, peço uma cerveja e fecho um quarto por 2 dias. Não quero ter a oportunidade de inventar mais pedal amanhã. Quero finalmente coçar o saco por um dia.</p>
+  <p>Faltando pouco para o pôr do sol, que aqui é muito tarde, vou ao farol.</p>
+  <p>Uma pintura, como mostrei no começo.</p>
+  <p>Volto, almoço, já que não tinha comido nada desde o café, e capoto…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-727724604.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-158422680.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1219247265.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-720839544.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-381480744.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2038838165.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1673938533.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1380419526.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-541742691.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2001944859.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-563718592.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1776302018.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1424497559.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1998478305.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1554317212.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-554792037.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1572015431.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1472189824.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"20 MAI",
+  year:"2017",
+  place:"Finisterra",
+  title:"Um dia de preguiça…(19/5)",
+  text:`<p>Hoje me dei o luxo de pedalar absolutamente nada.</p>
+  <p>Acordei tarde, tomei café, fui andar um pouco pela cidade, comprei frutas na feira, almocei, revisei a bike, consertei duas câmaras furadas, cochilei a tarde, acertei o blog, jantei e dormi, não sem antes matar a saudade dos <strong>pingos nos is</strong>…</p>
+  <p>Estava indo bem né? Mas viciado é assim mesmo. De vez em quando precisa de uma dose…</p>
+  <p><strong><em>Acho que vou ficar por aqui mais um tempinho. !!! Eta Brasilzinho danado.</em></strong> Quando a gente acha que viu tudo, tem mais, e olha que quando buscamos informação em fonte fidedigna, normalmente estamos olhando bem para frente, para aquilo que ainda não se fala, as verdadeiras intenções… Nada bom para o Brasil…</p>
+  <p>Mas neste momento, nada que assuste em nosso caminho… Ao lado, uma tempestade, mas por enquanto estamos com capa e bem agasalhados… Tomara que ela passe. Nós sairemos vivos adiante e provavelmente mais fortes. Outros, não sei não.</p>
+  <p>É pena…</p>
+  <p>Ultreya…</p>`,
+  images:["https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1890373777.jpg?w=900"],
+  videos:[]
+},
+{
+  dateShort:"21 MAI",
+  year:"2017",
+  place:"Muxía",
+  title:"Muxia…",
+  text:`<p>8:30 h. Café no albergue.</p>
+  <p>Dia bom, céu aberto, o sol promete, 9:00h no pedal.</p>
+  <p>São só uns 40 km até Muxia.</p>
+  <p>Tá certo que é pela costa, mas é via montanhas. Fico imaginando como serão as setas já que não sei ao certo se o caminho é de lá para cá ou de cá para lá.</p>
+  <p>Como baixei um aplicativo de trilhas, o wikiloc, e essa trilha tinha para ser baixada, liguei meu gps e toquei.</p>
+  <p>Logo de cara percebi que seria uma confusão nas placas pois existem placas indicando Muxia e existem placas indicando Finisterra. Em alguns lugares não existe uma ou outra e aí fica difícil decidir quando a placa é para Finisterra e está numa encruzilhada. Alguém pensará: é só seguir a seta ao contrário. Mas vindo de que perna da encruzilhada? A placa é sempre depois do cruzamento.</p>
+  <p>O aplicativo me salvou muitas vezes mas mesmo assim, numa bobeada que dei, acabei andando uns 4 km a mais.</p>
+  <p>Muito pouca gente fazendo o caminho mas ele continua muito bonito. Flores, rios, muita trilha e estradinha rural, pouquíssimo asfalto.</p>
+  <p>E como tem paiol para secagem e conservação de alimentos. Acho que aqui se chamam cabazo. De pedra muito antigos, novos e mais conservados. Faz parte da paisagem.</p>
+  <p>Descansado, o pedal rende muito bem e logo avisto novamente o mar e isso quer dizer que estou um pouco além da metade do caminho, numa cidade chamada Santo Estevo, na praia.</p>
+  <p>Volto adiante para o mato e o calor já começa a pegar. Dia limpo. Tiro os agasalhos e ponho uma bermuda. Como uma laranja.</p>
+  <p>Lá pelo meio dia avisto o mar novamente e em seguida Muxia. Pequena mas mais moderna que as demais. Poucos prédios de pedra. A maioria de alvenaria. Uma bela avenida na frente da praia e do cais. Muito bonito.</p>
+  <p>Sol aberto e antes de procurar o albergue em Muxia, que haviam me indicado em Santiago, sento no cais por mais de uma hora e penso no que está acontecendo.</p>
+  <p>1000 km rodados, 17 dias se passaram, 16 dias pedalando, sozinho na maior parte do tempo, longe de casa e da família.</p>
+  <p>Será real?!!!</p>
+  <p>Incrível. Essa é a palavra. Quando comecei, era difícil entender como seria possível. Tive medo de quebrar, passei muita ansiedade nas 3 primeiras etapas, dor, câimbras, frio, em alguns pontos vento e chuva atrapalharam muito.</p>
+  <p>Mas passei momentos de felicidade, superação, reflexão, fiz amizades, que aqui acontecem rápido pois as pessoas estão desarmadas e não importa a nacionalidade, sempre prontas para ajudar e para serem ajudadas. Pessoas que cruzamos a dias, eventualmente reencontramos à frente como se fôssemos velhos e saudosos amigos.</p>
+  <p>O albergue é uma história à parte. Uma ilha de fraternidade. Reunidos, percebe-se que os peregrinos, ao contrário dos bicigrinos, seguem em onda e por isso e pelo maior tempo de caminho, acabam se tornando uma comunidade onde todos se conhecem, naquela onda. Se não do caminho, dos albergues. Bicigrinos vão mandando notícias pelos peregrinos e hospitaleiros dos albergues. "Ah! Você é o Marco do Brasil que o Giuseppe comentou..!!!." Muito engraçado.</p>
+  <p>No começo, o albergue parece uma coisa meio esquisita, só para pagar menos, desconfortável. Mas acho que não existiria caminho se não fossem os albergues. Eles são a alma do caminho. Quem vem não pode e não deve tirá-lo dos planos.</p>
+  <p>Agora, sentimento de missão cumprida. Uau!!!!. Inacreditável. Incrível.</p>
+  <p>Também surge um sentimento de gratidão quando penso nas palavras de apoio que toda a família e alguns bons amigos transmitiram. Isso fez uma diferença enorme. Era o vento de traseira, ajudando nas subidas, no frio, na dor. Fiz questão de não deixar de transmitir o que vinha acontecendo pois tê-los comigo nessa viagem foi muito muito importante.</p>
+  <p>E agora cheguei ao final desta etapa mas não acabam as experiências. Fui ao albergue que tinham indicado e lá encontrei o José, dono do estabelecimento. Muito bem montado, limpo, moderno. Como era cedo e acho que tinha sido o primeiro a chegar no dia, José me convidou para um vinho, dois, três e lá ficamos nos conversando por mais de uma hora.</p>
+  <p>A bike fura novamente o pneu na chegada, mas agora vai ficar para amanhã consertar…</p>
+  <p>Tomo meu banho, lavo minha roupa, vou ao restaurante jantar um peixe espada muito bom, volto ao albergue e José, que já está fechando o estabelecimento, me convida para um vinho, com seu amigo, um senhorzinho muito gente boa, o Cândido…. o vinho de sábado, como se não fossem vinho todo dia.</p>
+  <p>Vamos de carro e descubro que aqui vinho no sábado é uma taça em cada bar, escolhendo o rótulo. Parece pinguço nos antigos bares da rua Amando, mas é de carro e com bom vinho espanhol… Ruim!!!!???? Melhor… Não me deixaram pagar nada.</p>
+  <p>1, 2, 3, 4, 5 bares, voltamos, levo o Cândido na casa dele que é vizinha ao albergue, já que está até falando mais devagar que o normal, vou ao albergue e durmo que nem poste.</p>
+  <p>Ia me esquecendo… Ao visitar a igreja e uma pedra enorme de onde se avista toda a cidade, cruzo com Rolf, o suíço que encontrei dias atrás numa subida, 42 anos no Brasil, protético em BH e agora fazendo o caminho com seu irmão gêmeo, que ficou na Suíça. Uma felicidade. Ele lembrou de mim pelas histórias que contamos mas não lembrava meu nome. Pois eu lembrei o nome dele. Ficou chateado mas disse-lhe que isso não acontece normalmente. Eu lembrar de nomes… Mas estou treinando…</p>
+  <p>Por hoje é só… Boa noite tripulantes.</p>
+  <p>Obrigado.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-213786292.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-354571744.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1877100642.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1518080910.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-498580813.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-669243289.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1153393405.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-800580604.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-406457990.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1138417284.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1410311891.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1578597368.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-464861031.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2034308427.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"22 MAI",
+  year:"2017",
+  place:"Muxía",
+  title:"Mais Muxia",
+  text:`<p>Quando falei que Muxia era um lugar especial, não estava errado.</p>
+  <p>Acordei tarde, já que não tinha pedal programado, mas parece que todo mundo resolveu acordar tarde por aqui.</p>
+  <p>Esperei a galera sair para poder usar o banheiro em paz. Logo chegou o José. Não tinha nem feito meu desayuno e ele diz que está de moto, uma Yamaha 600cc, se eu não queria dar uma volta pela região.</p>
+  <p>É pra já… Coloquei a jaqueta, ele me emprestou luva e capacete, e lá fui eu pelas montanhas. Que sensação maravilhosa. Fazia já alguns anos que não pilotava uma moto por esta. Minha XL vai sair do quintal…</p>
+  <p>Baita passeio. Sozinho neste fim de mundo. Oportunidade de ver a região em volta de Muxia.</p>
+  <p>Voltei, tomei um café e fui passear a pé um pouco. Voltei ao morro, à igreja e ao altar de rituais que dizem ter 3 milênios.</p>
+  <p>Retornei ao albergue, arrumei mais um pneu furado da bike e depois fiquei mais de 2 horas de papo com José. O movimento estava fraco hoje e ficamos lá falando de tudo um pouco.</p>
+  <p>No final, para variar, uma saída para uma cerveja e toca correr de bar em bar. Sorte que José estava de moto e não dava para fazer a via sacra da noite anterior.</p>
+  <p>2 bares e dormir…</p>
+  <p>Se não fosse a manhã de moto, seria mais um dia de preguiça. Valeu José.</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2001421644.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-2097899473.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1375029056.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-138970916.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1081576452.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-823626309.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"22 MAI",
+  year:"2017",
+  place:"Rumo a Santiago",
+  title:"Caminho de volta…",
+  text:`<p>Apesar da sensação de fim de caminho do dia anterior e a vontade de voltar pelo asfalto, acordei muito animado pois ia voltar a pedalar de verdade.</p>
+  <p>É uma coisa engraçada: bastou amanhecer e preparar a bike, meu desânimo com o retorno desaparece. Uma parte do caminho é nova, a outra é repeteco da ida para Finisterra, mesmo assim, estou animado. Planejo rodar uns 50 km e deixar o resto para amanhã.</p>
+  <p>Antes de sair chega o José que logo me oferece um café, sugerindo também uma dose de orujo, aguardente de vinho, misturada com o café com leite… Por que não? Parece leite com conhaque, que tomávamos na fazenda com leite tirado na hora.</p>
+  <p>Bom amigo.</p>
+  <p>Combino comigo mesmo que pedalarei uns 50 km e a partir daí, acho um albergue para dormir pois não quero chegar hoje em Santiago. Forçar para quê?!!!</p>
+  <p>O mesmo visual de sempre: trilhas, flores, é muito pouco peregrino no caminho desta vez.</p>
+  <p>Como estou retornando, seguir as flechas ficou ainda mais difícil. Se não fosse o aplicativo wikiloc, levaria o dobro do tempo e teria errado um monte de trilha.</p>
+  <p>Quando começo a parte repetida do caminho, vejo que não é tão estressante. É até legal pois começo a reconhecer muito do que vem pela frente.</p>
+  <p>Vou na boa e quando menos espero, já estou próximo dos 50. Lembro de uma ponte linda que vi na ida para Finisterra e não sei porque, achei que tinha um albergue muito bonito lá.</p>
+  <p>Toco pois acho que fica um pouco além dos 50 km, um pouco mais que a metade do caminho.</p>
+  <p>55, 60, 65, e nada da ponte. Quase 70 e lá está a ponte, mas cadê o albergue? Não tem albergue.</p>
+  <p>Estou bem e vamos seguindo, uai!!!… Se não der, chego em Santiago com 90.</p>
+  <p>Numa cidadezinha do tamanho de Pirambóia, dou uma parada e um carro para na minha frente perguntando se estou procurando albergue. Confirmo e ela indica que no final da rua existe um.</p>
+  <p>Que vou perder?!!!. Sigo e paro no final da rua.</p>
+  <p>Casa Rianorte. Me atende o Julian. Tem lugar para mim. Um albergue pequeno mas muito bem arrumado.</p>
+  <p>Apesar de tarde, ainda estou sozinho. Entro, tomo um banho, lavo minha roupa e peço uma cerveja para refrescar. Tá bem quente.</p>
+  <p>O jantar será só às 20:00.</p>
+  <p>Nisso chega um alemão que mal fala inglês e um grupo de 5 franceses.</p>
+  <p>Esse foi o conjunto que jantou junto e se comunicou como ninguém. Tá certo que o Pierre tinha morado em Angola e falava ainda um pouco de português. Muito muito bom. Comida excelente, vinho e mais papo.</p>
+  <p>Recolho minha roupa e é hora de dormir.</p>
+  <p>Amanhã, Santiago novamente. Mas está a só 10 km. Deve ser moleza.</p>
+  <p>Boa noite….</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1771602923.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1779840314.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-653232790.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1213612248.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-258166335.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1254917750.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-909779804.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1649097544.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1910810359.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"23 MAI",
+  year:"2017",
+  place:"Santiago de Compostela",
+  title:"Bike, hora de descansar… Fim da linha… por enquanto…",
+  text:`<p>Agora só cerca de 15 km até Santiago. Molezinha…</p>
+  <p>Julian prepara um desayuno simples mas gostoso. A turma da França já está pronta para seguir e um pessoal da Espanha, que chegou à noite, toma café comigo. São 4 peregrinos. Apresentações e seguimos falando do caminho e de política. Espanhol também gosta disso.</p>
+  <p>Preparo a bike para o último trecho, despedidas e agradecimentos para Julian, e vamos, devagar como nunca.</p>
+  <p>Vou no contra-fluxo, olhando para os peregrinos que ainda farão o último trecho, desejando-lhes <em>buen camino.</em></p>
+  <p>Passo sem pressa nenhuma curtindo os últimos momentos de bicigrino, pensando em toda essa história.</p>
+  <p>8 km e encontro um peregrino do Brasil que está fazendo o caminho português, desde Porto. Muricio, do Paraná, que já fez o caminho francês e agora resolveu fazer o português. Gostou muito e escreveu um livro. No caminho português, diz que sou o segundo brasileiro que encontra.</p>
+  <p>Mauricio, não esqueça de mandar meu exemplar.</p>
+  <p>Ando mais 2 km e uma bicigrina, Edna de Sorocaba, sozinha, vindo de Fátima. Também praticamente não encontrou brasileiros até aqui. Coincidência não?!!! Dois brasileiros vindos por Portugal, e que encontrei nos últimos momentos!!! Isso quer dizer algo. Acho que em breve estarei de volta a Santiago. Alguém se habilita?</p>
+  <p>Falamos um pouco e segui para o destino final. Antes do meio dia chego ao ponto zero. Agora sim… para a bike, missão cumprida. Foi valente apesar dos 4 pneus furados e duas pastilhas de freio trocadas.</p>
+  <p>Nenhum tombo, nenhuma quebra, nada que atrapalhasse e olha que estava pesada e a trilha foi punk!</p>
+  <p>Vou ao correio e me informam que tem como deixar a bike lá por 2 euros por dia. Como o hotel é muito perto e lá eles não têm lugar para a bike, resolvo deixá-la segura no próprio correio.</p>
+  <p>Mais 2 noites e a Amalia chega. Alugo um carro, compro uma caixa de papelão do próprio correio por 11 euros e coloco-a no carro.</p>
+  <p>Agora almoçar, ler as notícias, passear um pouco, tirar uma soneca e planejar o resto da viagem. O melhor… com boa companhia, pois ficar sozinho tem lá seus encantos, mas definitivamente não é da minha natureza.</p>
+  <p>Amanhã vou ver se a missa do meio dia tem botafumeiro, um pêndulo enorme com um baita porta-incenso de prata, famoso, pendurado desde o alto da cúpula principal e que 4 padres ficam balançando para perfumar toda a igreja.</p>
+  <p>Contam que é uma tradição que vem desde os tempos em que peregrinos, sem banho por semanas, iam à missa e, para combater a catinga, criaram esse ritual permitindo que o padre não sufocasse no meio das missas. Parece que é só na missa das 12, se bem que já ouvi conversa de que é só quando há uma doação expressiva anteriormente. Vamos torcer…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1261262977.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-549408054.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-666833422.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1985241607.jpg?w=900"
+  ],
+  videos:[]
+},
+{
+  dateShort:"28 MAI",
+  year:"2017",
+  place:"Santiago de Compostela",
+  title:"Botafumeiro nisso…",
+  text:`<p>(depois de muita tentativa de baixar as fotos e vídeo…)</p>
+  <p>Mais um dia de estaleiro, esperando a Amalia chegar.</p>
+  <p>Mas além de conhecer todos os cantos de Santiago, hoje cumpri uma missão que já estava achando perdida: ver o botafumeiro em pleno ritual.</p>
+  <p>Fiquei sabendo que ele é usado todos os dias na missa das 12, apesar de que na internet nenhum lugar diz efetivamente isso. Mas tinha que confirmar e hoje particularmente a igreja estava muito cheia. Tinha que dar.</p>
+  <p>Cheguei uns 20 minutos antes e já não tinha lugar para sentar nos bancos. Sentei na mureta e depois de uns 10 minutos, uma pessoa levanta-se e sai exatamente do meu lado. Sento, mas durou só uns 5 minutos. Ao meu lado uma senhora de certa idade de pé. Levanto e ofereço para ela sentar.</p>
+  <p>Foi bom. Fui para o fundão e fiquei livre para filmar sem correr riscos de levar bronca dos seguranças, já que são proibidas câmeras e filmadoras na hora da missa.</p>
+  <p>Nisso um grupo de garotos e garotas de uma escola local chega e ficam todos à minha volta. Muito legal. Brinquei muito com eles e ficamos ali nas micagens.</p>
+  <p>A missa foi longa e uma hora depois vejo a movimentação com a corda que segura o fumegador de 1,60 m e 60 kg de peso, pendurado a 20 m de altura e que chega a 70 km/h quando passa sobre a cabeça de todo mundo…. fiz a lição de casa…rsrs.</p>
+  <p>Hoje vai, hoje vai, hoje vai e foi…</p>
+  <p>Foi emocionante e não tem segurança que impeça muita gente de filmar esse ritual. Muito, muito bonito.</p>
+  <p>Ah!!! E sobre aquela história de ser para compensar a catinga dos peregrinos lá na idade média, pode até ser verdade, mas não está escrito em lugar nenhum isso… hehehe.</p>
+  <p>Andando em volta da cidade histórica ainda vamos nos deparando com detalhes interessantes.</p>
+  <p>Um fotógrafo lambe-lambe na praça…</p>
+  <p>Um conjunto de cordas no meio da calçada…</p>
+  <p>Um gaiteiro,</p>
+  <p>Uma companhia de dança típica,</p>
+  <p>E assim é Santiago.</p>
+  <p>Para terminar o dia fui visitar a vida para além da cidade histórica.</p>
+  <p>E tem uma cidade moderna bombando fora dos limites tradicionais. Fui num supermercado fazer umas compras, em dois cineminhas para conhecer e voltei para o meu planejamento da semana, já que a partir de amanhã, sou guia turístico em tempo integral.</p>
+  <p>Venha Amalia. Vamos curtir juntos o mundo civilizado pois por aí,,, tá difícil.</p>
+  <p>Só para concluir… Olhem a visão que tenho do meu quarto no hotel, que fica num sótão:</p>
+  <p>É a cúpula do fundo da catedral de Santiago, toda iluminada. Estou a menos de 50 m dela. Durmo abençoado por Thiago…</p>`,
+  images:[
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-161512651.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-444153807.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-632151025.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-814720105.jpg?w=900",
+    "https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1182669526.jpg?w=900"
+  ],
+  videos:[
+    "https://video.wordpress.com/embed/RDrAtIod?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1",
+    "https://video.wordpress.com/embed/SO0xyMpD?hd=0&autoPlay=0&permalink=1&loop=0&preloadContent=metadata&muted=0&playsinline=0&controls=1&cover=1"
+  ]
+}
+];
+
+</script>
+<script>
+function localName(url){
+  return url.split('?')[0].split('/').pop();
+}
+
+function tilt(seed){
+  // deterministic pseudo-random small angle based on seed
+  const x = Math.sin(seed * 12.9898) * 43758.5453;
+  return (x - Math.floor(x)) * 6 - 3;
+}
+
+function renderPost(post, i){
+  const article = document.createElement('article');
+  article.className = 'entry';
+
+  const stamp = document.createElement('div');
+  stamp.className = 'stamp';
+  stamp.style.setProperty('--tilt', tilt(i) + 'deg');
+  stamp.innerHTML = `<span class="d">${post.dateShort}</span><span class="y">${post.year}</span>`;
+  article.appendChild(stamp);
+
+  const page = document.createElement('div');
+  page.className = 'page';
+  page.style.setProperty('--tilt2', (tilt(i + 100) * 0.12) + 'deg');
+
+  let inner = '';
+  if (post.place) {
+    inner += `<span class="place-tag">${post.place}</span>`;
+  }
+  inner += `<h2>${post.title}</h2>`;
+  inner += `<div class="prose">${post.text}</div>`;
+
+  if (post.videos && post.videos.length) {
+    post.videos.forEach(v => {
+      inner += `<div class="viewfinder"><iframe src="${v}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+    });
+  }
+
+  if (post.images && post.images.length) {
+    inner += `<div class="gallery">`;
+    post.images.forEach((img, idx) => {
+      const r = tilt(i * 31 + idx) * 0.9;
+      const local = 'images/' + localName(img);
+      inner += `<a class="photo" href="${img}" target="_blank" rel="noopener" style="--r:${r}deg"><img src="${local}" loading="lazy" alt="${post.title} — foto ${idx + 1}" onerror="this.onerror=null;this.src='${img}';"></a>`;
+    });
+    inner += `</div>`;
+  }
+
+  page.innerHTML = inner;
+  article.appendChild(page);
+  return article;
+}
+
+function setHeroBackground(){
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const localUrl = 'images/cropped-entardecer-1.jpg';
+  const remoteUrl = 'https://marconocaminho.wordpress.com/wp-content/uploads/2017/04/cropped-entardecer-1.jpg?w=1600';
+  const probe = new Image();
+  probe.onload = () => {
+    hero.style.backgroundImage = `linear-gradient(180deg, rgba(20,14,6,0.25) 0%, rgba(18,12,6,0.55) 60%, rgba(15,10,5,0.85) 100%), url("${localUrl}")`;
+  };
+  probe.onerror = () => {
+    hero.style.backgroundImage = `linear-gradient(180deg, rgba(20,14,6,0.25) 0%, rgba(18,12,6,0.55) 60%, rgba(15,10,5,0.85) 100%), url("${remoteUrl}")`;
+  };
+  probe.src = localUrl;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setHeroBackground();
+  const container = document.getElementById('timeline');
+  const frag = document.createDocumentFragment();
+  posts.forEach((post, i) => frag.appendChild(renderPost(post, i)));
+  container.appendChild(frag);
+});
+
+</script>
+</body>
+</html>
