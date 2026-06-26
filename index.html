@@ -159,39 +159,35 @@ h1,h2,h3{font-weight:400;}
 }
 
 .timeline{
-  position:relative;
   max-width:var(--max);
   margin:0 auto;
   padding:20px 24px 40px;
 }
-.timeline::before{
-  content:"";
-  position:absolute;
-  left:50px;
-  top:0;
-  bottom:0;
-  width:0;
-  border-left:2px dashed var(--line);
-}
-@media (max-width:640px){
-  .timeline::before{left:22px;}
+
+/* ---------- ENTRY ---------- */
+.entry{
+  margin-bottom:44px;
 }
 
-.entry{
-  position:relative;
-  padding-left:104px;
-  margin-bottom:54px;
+/* Stamp row: horizontal lines + stamp centered */
+.entry-divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:0;
 }
-@media (max-width:640px){
-  .entry{padding-left:50px;}
+.entry-divider::before,
+.entry-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
 }
 
 .stamp{
-  position:absolute;
-  left:0;
-  top:0;
-  width:82px;
-  height:82px;
+  flex:none;
+  width:86px;
+  height:86px;
   border-radius:50%;
   border:2px solid var(--stamp);
   display:flex;
@@ -202,8 +198,9 @@ h1,h2,h3{font-weight:400;}
     radial-gradient(circle at 50% 30%, rgba(255,255,255,0.25), transparent 60%),
     var(--paper);
   color:var(--stamp);
-  transform:rotate(var(--tilt,-4deg));
+  transform:rotate(var(--tilt,-3deg));
   box-shadow:0 3px 0 rgba(35,26,14,0.12);
+  position:relative;
 }
 .stamp::after{
   content:"";
@@ -213,25 +210,32 @@ h1,h2,h3{font-weight:400;}
   border-radius:50%;
   opacity:0.55;
 }
-.stamp .d{font-family:'Special Elite', monospace; font-size:0.95rem; font-weight:700; letter-spacing:0.5px; line-height:1.1;}
-.stamp .y{font-family:'Special Elite', monospace; font-size:0.62rem; letter-spacing:1px; opacity:0.8;}
-@media (max-width:640px){
-  .stamp{width:42px;height:42px;}
-  .stamp .d{font-size:0.55rem;}
-  .stamp .y{font-size:0.4rem;}
-  .stamp::after{inset:3px;}
+.stamp .d{font-family:'Special Elite', monospace; font-size:1rem; font-weight:700; letter-spacing:0.5px; line-height:1.1;}
+.stamp .y{font-family:'Special Elite', monospace; font-size:0.64rem; letter-spacing:1px; opacity:0.8;}
+
+/* Zigzag / serrilha separating stamp from page content */
+.zigzag{
+  height:14px;
+  margin:0 0 14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M0,0 L7,14 L14,0' fill='%23b69f6c'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-size:14px 14px;
+  background-position:0 0;
 }
 
 .page{
   background:var(--paper);
   border:1px solid var(--paper-edge);
   border-radius:3px;
-  padding:30px 28px 26px;
+  padding:26px 28px 24px;
   box-shadow:0 10px 24px -14px var(--shadow), 0 1px 0 rgba(255,255,255,0.4) inset;
-  transform:rotate(var(--tilt2,0.2deg));
 }
 @media (max-width:640px){
-  .page{padding:22px 18px 20px;}
+  .stamp{width:68px;height:68px;}
+  .stamp .d{font-size:0.8rem;}
+  .stamp .y{font-size:0.54rem;}
+  .stamp::after{inset:4px;}
+  .page{padding:20px 16px 18px;}
 }
 
 .place-tag{
@@ -1261,7 +1265,6 @@ function localName(url){
 }
 
 function tilt(seed){
-  // deterministic pseudo-random small angle based on seed
   const x = Math.sin(seed * 12.9898) * 43758.5453;
   return (x - Math.floor(x)) * 6 - 3;
 }
@@ -1270,15 +1273,25 @@ function renderPost(post, i){
   const article = document.createElement('article');
   article.className = 'entry';
 
+  // -- top divider with centred stamp + flanking lines --
+  const divider = document.createElement('div');
+  divider.className = 'entry-divider';
+
   const stamp = document.createElement('div');
   stamp.className = 'stamp';
-  stamp.style.setProperty('--tilt', tilt(i) + 'deg');
+  stamp.style.setProperty('--tilt', (tilt(i) * 0.55) + 'deg');
   stamp.innerHTML = `<span class="d">${post.dateShort}</span><span class="y">${post.year}</span>`;
-  article.appendChild(stamp);
+  divider.appendChild(stamp);
+  article.appendChild(divider);
 
+  // -- zigzag / serrilha --
+  const zz = document.createElement('div');
+  zz.className = 'zigzag';
+  article.appendChild(zz);
+
+  // -- page content --
   const page = document.createElement('div');
   page.className = 'page';
-  page.style.setProperty('--tilt2', (tilt(i + 100) * 0.12) + 'deg');
 
   let inner = '';
   if (post.place) {
@@ -1298,7 +1311,9 @@ function renderPost(post, i){
     post.images.forEach((img, idx) => {
       const r = tilt(i * 31 + idx) * 0.9;
       const local = 'images/' + localName(img);
-      inner += `<a class="photo" href="${img}" target="_blank" rel="noopener" style="--r:${r}deg"><img src="${local}" loading="lazy" alt="${post.title} — foto ${idx + 1}" onerror="this.onerror=null;this.src='${img}';"></a>`;
+      inner += `<a class="photo" href="${img}" target="_blank" rel="noopener" style="--r:${r}deg">` +
+               `<img src="${local}" loading="lazy" alt="${post.title} — foto ${idx + 1}" ` +
+               `onerror="this.onerror=null;this.src='${img}';"></a>`;
     });
     inner += `</div>`;
   }
@@ -1311,15 +1326,14 @@ function renderPost(post, i){
 function setHeroBackground(){
   const hero = document.querySelector('.hero');
   if (!hero) return;
-  const localUrl = 'images/cropped-entardecer-1.jpg';
-  const remoteUrl = 'https://marconocaminho.wordpress.com/wp-content/uploads/2017/04/cropped-entardecer-1.jpg?w=1600';
+  // Cathedral tower at night, seen through the hotel skylight — last entry of the diary
+  const localUrl  = 'images/wp-image-1182669526.jpg';
+  const remoteUrl = 'https://marconocaminho.wordpress.com/wp-content/uploads/2017/05/wp-image-1182669526.jpg?w=1600';
+  const gradient  = 'linear-gradient(180deg, rgba(20,14,6,0.15) 0%, rgba(18,12,6,0.45) 55%, rgba(15,10,5,0.82) 100%)';
+
   const probe = new Image();
-  probe.onload = () => {
-    hero.style.backgroundImage = `linear-gradient(180deg, rgba(20,14,6,0.25) 0%, rgba(18,12,6,0.55) 60%, rgba(15,10,5,0.85) 100%), url("${localUrl}")`;
-  };
-  probe.onerror = () => {
-    hero.style.backgroundImage = `linear-gradient(180deg, rgba(20,14,6,0.25) 0%, rgba(18,12,6,0.55) 60%, rgba(15,10,5,0.85) 100%), url("${remoteUrl}")`;
-  };
+  probe.onload  = () => { hero.style.backgroundImage = `${gradient}, url("${localUrl}")`; };
+  probe.onerror = () => { hero.style.backgroundImage = `${gradient}, url("${remoteUrl}")`; };
   probe.src = localUrl;
 }
 
